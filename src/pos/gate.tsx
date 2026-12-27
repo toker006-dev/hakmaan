@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { rpc } from '@/lib/api';
 import { auth, loginError } from '@/lib/auth';
+import { problem } from '@/lib/form';
 import { messageOf } from '@/lib/messages';
 import { skin } from '@/lib/skin';
 import { Brand } from '@/ui/brand';
@@ -81,9 +82,12 @@ export function Register({ done }: { done: () => void }) {
         </>
       ) : (
         <form
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
-            void signIn(new FormData(e.currentTarget));
+            const wrong = problem(e.currentTarget);
+            if (wrong) setError(wrong);
+            else void signIn(new FormData(e.currentTarget));
           }}
         >
           <p>ເຄື່ອງນີ້ຍັງໃຊ້ບໍ່ໄດ້ ເຈົ້າຂອງຮ້ານຕ້ອງລົງທະບຽນດ້ວຍອີເມວ ແລະ ລະຫັດຜ່ານກ່ອນ</p>

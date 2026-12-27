@@ -61,6 +61,7 @@ export function PosProvider({
   const touched = useRef({ at: 0, since: true });
   const running = useRef<Promise<void> | null>(null);
   const again = useRef(false);
+  const heard = useRef<string | undefined>(undefined); // the last phone order this device rang for
   const signedIn = !!live?.me;
 
   const say = useCallback((text: string, action?: { label: string; run: () => void }) => setToast({ text, action }), []);
@@ -108,19 +109,21 @@ export function PosProvider({
         }
       }
       setLive(now);
-      if (now.toPrint > 0) {
-        // Only one device gets each slip, so with several POS open it still prints once.
-        const slips = await rpc<{ ok: boolean; order: Order }[]>('pos_claim_prints', { p_device: deviceKey() });
-        if (slips.length) {
-          beep();
-          again.current = true;
-          const { ok, order } = slips.at(-1)!;
-          setToast({
-            text: `ອໍເດີມືຖື ${slips.map((s) => queueNo(s.order.no)).join(', ')} ${ok ? 'ພິມໃບອັດຕະໂນມັດແລ້ວ' : 'ພິມໃບບໍ່ອອກ'}`,
-            action: now.me ? { label: 'ເບິ່ງໃບ', run: () => pop(view(order.bill)) } : undefined,
-          });
-        }
-      }
+      const latest = now.lastPhone;
+      const fresh = !!latest && heard.current !== undefined && heard.current !== latest.bill;
+      heard.current = latest?.bill ?? '';
+      // Only one device gets each slip, so with several POS open it still prints once. All of them ring.
+      const slips = now.toPrint > 0 ? await rpc<{ ok: boolean; order: Order }[]>('pos_claim_prints', { p_device: deviceKey() }) : [];
+      const look = (bill: string) => (now.me ? { label: 'ເບິ່ງໃບ', run: () => pop(view(bill)) } : undefined);
+      if (slips.length) {
+        again.current = true;
+        const { ok, order } = slips.at(-1)!;
+        setToast({
+          text: `ອໍເດີມືຖື ${slips.map((s) => queueNo(s.order.no)).join(', ')} ${ok ? 'ພິມໃບອັດຕະໂນມັດແລ້ວ' : 'ພິມໃບບໍ່ອອກ'}`,
+          action: look(order.bill),
+        });
+      } else if (fresh) setToast({ text: `ອໍເດີມືຖື ${queueNo(latest.no)} ເຂົ້າມາແລ້ວ`, action: look(latest.bill) });
+      if (slips.length || fresh) beep();
     } catch (e) {
       if (e instanceof OfflineError) setOnline(false);
     }

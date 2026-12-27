@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ApiError, rpc } from '@/lib/api';
+import { problem } from '@/lib/form';
 import { messageOf } from '@/lib/messages';
 import { Brand } from '@/ui/brand';
 
@@ -65,9 +66,12 @@ export function Invite() {
         <h1>ຕັ້ງລະຫັດຜ່ານ</h1>
         <p>{info.shop}</p>
         <form
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
-            void save(new FormData(e.currentTarget));
+            const wrong = problem(e.currentTarget);
+            if (wrong) setError(wrong);
+            else void save(new FormData(e.currentTarget));
           }}
         >
           <label htmlFor="email">ອີເມວ</label>

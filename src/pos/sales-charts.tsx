@@ -71,7 +71,8 @@ export function Bars({ bars, compare, before, open, empty }: { bars: Bar[]; comp
   );
 }
 
-const percent = (part: number, other: number) => (part + other > 0 ? Math.round((part / (part + other)) * 100) : 0);
+/** A side can be below zero: paid by scan, then money given back in cash. */
+const percent = (part: number, other: number) => (part + other > 0 ? Math.min(100, Math.max(0, Math.round((part / (part + other)) * 100))) : 0);
 
 export function Donut({ scan, cash }: { scan: number; cash: number }) {
   const round = 2 * Math.PI * 38;

@@ -426,7 +426,7 @@ const FILTERS = [
   ['scan', 'ສະແກນ'],
   ['back', 'ຄືນເງິນ'],
 ] as const;
-type Found = { count: number; sum: number; bills: Order[] };
+type Found = { count: number; whole: number; sum: number; bills: Order[] };
 function Bills({ report: r, when }: { report: Report; when: (at: string) => string }) {
   const { live, pop } = usePos();
   const [query, setQuery] = useState('');
@@ -452,7 +452,7 @@ function Bills({ report: r, when }: { report: Report; when: (at: string) => stri
   const narrowed = !!query.trim() || filter !== 'all';
   return (
     <section className="sec">
-      <Head icon="file" title={`ບິນທັງໝົດ${found ? ` (${found.count.toLocaleString('en-US')})` : ''}`} />
+      <Head icon="file" title={`ບິນທັງໝົດ${found ? ` (${(found.count - found.whole).toLocaleString('en-US')}${found.whole ? ` + ຄືນໝົດ ${found.whole}` : ''})` : ''}`} />
       <div className="flt">
         <label className="search">
           <Icon name="search" />

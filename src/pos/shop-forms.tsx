@@ -161,7 +161,7 @@ export function CategoryDialog({ id }: { id: string }) {
           </div>
           <button
             className="btn secondary wide above"
-            disabled={busy || used > 0}
+            disabled={busy || used > 0 || menu.categories.length < 2}
             onClick={() =>
               act(async () => {
                 await call('pos_delete_category', { p_category: id });
@@ -171,6 +171,7 @@ export function CategoryDialog({ id }: { id: string }) {
           >
             ລຶບໝວດໝູ່
           </button>
+          {!used && menu.categories.length < 2 && <p className="mut">ຕ້ອງມີຢ່າງໜ້ອຍ 1 ໝວດໝູ່</p>}
           {used > 0 && <p className="mut">ລຶບບໍ່ໄດ້ ເພາະຍັງມີ {used} ເມນູໃນໝວດນີ້</p>}
         </>
       )}

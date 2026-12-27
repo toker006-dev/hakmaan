@@ -49,6 +49,7 @@ export type Sync =
       cooking: number;
       unprinted: number;
       toPrint: number;
+      lastPhone: { no: number; bill: string } | null;
       today: string;
       menuRev: number;
       ordersRev: number;

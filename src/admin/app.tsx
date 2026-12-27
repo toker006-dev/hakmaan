@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { loginError } from '@/lib/auth';
+import { problem } from '@/lib/form';
 import { messageOf } from '@/lib/messages';
 import { Brand } from '@/ui/brand';
 import { Qr } from '@/ui/qr';
@@ -94,9 +95,12 @@ export function AdminApp() {
         <h1>ເຂົ້າລະບົບ</h1>
         <p className="mut">ສະເພາະຜູ້ດູແລ HAKMAAN</p>
         <form
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
-            void signIn(new FormData(e.currentTarget));
+            const wrong = problem(e.currentTarget);
+            if (wrong) setError(wrong);
+            else void signIn(new FormData(e.currentTarget));
           }}
         >
           <label htmlFor="email">ອີເມວ</label>
@@ -129,9 +133,12 @@ export function AdminApp() {
         <p className="mut">ໃສ່ຕົວເລກ 6 ຕົວຈາກແອັບຢືນຢັນຕົວຕົນໃນມືຖື</p>
       )}
       <form
+        noValidate
         onSubmit={(e) => {
           e.preventDefault();
-          void check(step.factor, new FormData(e.currentTarget));
+          const wrong = problem(e.currentTarget);
+          if (wrong) setError(wrong);
+          else void check(step.factor, new FormData(e.currentTarget));
         }}
       >
         <label htmlFor="code">ລະຫັດ 6 ຕົວ</label>
