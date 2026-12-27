@@ -18,6 +18,13 @@ export default function Page() {
     <main id="app">
       <div className="mid">
         <div className="spin" role="status" aria-label="ກຳລັງໂຫຼດ" />
+        {/* Shown by CSS alone after a while: this page works before, or without, the rest of the app arriving. */}
+        <div className="late-note">
+          <p>ອິນເຕີເນັດຊ້າ ຫຼື ຂາດ ກວດການເຊື່ອມຕໍ່ແລ້ວລອງໃໝ່</p>
+          <a className="btn primary wide" href="">
+            ລອງໃໝ່
+          </a>
+        </div>
       </div>
     </main>
   ) : (

@@ -403,3 +403,12 @@ textarea.field {
   font-weight: 600;
   margin-bottom: 10px;
 }
+.late-note {
+  visibility: hidden;
+  animation: late-note 0s 8s forwards !important; /* also with reduced motion */
+}
+@keyframes late-note {
+  to {
+    visibility: visible;
+  }
+}
