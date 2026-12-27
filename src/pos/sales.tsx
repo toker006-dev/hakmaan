@@ -122,6 +122,7 @@ export function Sales() {
       </div>
     );
   const r = report;
+  const loading = r.period !== period; // still showing the period before the tap
   const [, , prev, chosen] = PERIODS.find(([id]) => id === r.period)!;
   const hourly = r.period === 'day' || byHour;
   const compare = (value: (t: Totals) => number) => (
@@ -161,11 +162,11 @@ export function Sales() {
         </div>
         <span className="mut">{live.shop.sample ? 'ຍອດຍ້ອນຫຼັງເປັນຂໍ້ມູນຕົວຢ່າງ' : ''}</span>
         <div className="step">
-          <button className="choice" aria-label="ກ່ອນໜ້າ" onClick={() => setDay(step(r, -1))}>
+          <button className="choice" aria-label="ກ່ອນໜ້າ" disabled={loading} onClick={() => setDay(step(r, -1))}>
             ‹
           </button>
           <b>{rangeLabel(r)}</b>
-          <button className="choice" aria-label="ຕໍ່ໄປ" disabled={r.live} onClick={() => setDay(step(r, 1))}>
+          <button className="choice" aria-label="ຕໍ່ໄປ" disabled={r.live || loading} onClick={() => setDay(step(r, 1))}>
             ›
           </button>
         </div>

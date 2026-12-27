@@ -35,6 +35,10 @@
 .rail .who p {
   padding: 0 12px;
 }
+.warns {
+  max-height: 25vh; /* many slips that failed must not push the page away */
+  overflow: auto;
+}
 .warn {
   display: flex;
   gap: 10px;
@@ -592,6 +596,10 @@
   display: grid;
   grid-template-columns: 1.15fr 1fr;
   background: var(--surface);
+  --shop: var(--brand); /* HAKMAAN's own page: black and white */
+  --on-shop: var(--on-brand);
+  --shop-soft: #f1f1f1;
+  --shop-ink: #111111;
 }
 .brandside {
   background: var(--brand);

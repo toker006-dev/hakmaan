@@ -27,7 +27,7 @@ function Warnings() {
   const { open } = useOpenClose();
   const { shop } = live;
   return (
-    <div>
+    <div className="warns">
       {!online && (
         <p className="warn">
           <span>ບໍ່ມີອິນເຕີເນັດ ຢຸດຮັບອໍເດີມືຖືອັດຕະໂນມັດແລ້ວ</span>
