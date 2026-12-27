@@ -1,71 +1,71 @@
 # HAKMAAN · ແຮກໝານ
 
-QR ordering and a point of sale for small food shops in Laos. A guest scans the QR at the counter, orders and pays on the phone, and waits for a pickup number. The shop runs the kitchen, the counter and the cash drawer from one POS page. One Admin looks after all shops.
+ລະບົບສັ່ງອາຫານຜ່ານ QR ແລະ ຂາຍໜ້າຮ້ານ (POS) ສຳລັບຮ້ານອາຫານນ້ອຍໃນລາວ ລູກຄ້າສະແກນ QR ທີ່ເຄົາເຕີ ສັ່ງ ແລະ ຈ່າຍໃນມືຖື ແລ້ວລໍຖ້າເອີ້ນເລກ ຮ້ານຈັດການຄົວ ເຄົາເຕີ ແລະ ລິ້ນຊັກເງິນຈາກໜ້າ POS ໜ້າດຽວ Admin ຄົນດຽວດູແລທຸກຮ້ານ
 
-**Live:** https://hakmaan.tokerrrzdev006.workers.dev
+**ເວັບຈິງ:** https://hakmaan.tokerrrzdev006.workers.dev
 
-| Who | Where | Try it |
+| ໃຜ | ຢູ່ໃສ | ລອງໃຊ້ |
 | --- | --- | --- |
-| Guest | `/s/<shop>` | [Duck rice](https://hakmaan.tokerrrzdev006.workers.dev/s/lungkham) · [Coffee](https://hakmaan.tokerrrzdev006.workers.dev/s/phudoi) (can order while a POS of the shop is open) |
-| Shop | `/pos` | Needs a sign-in |
-| HAKMAAN | `/admin` | Needs a sign-in and an authenticator app |
+| ລູກຄ້າ | `/s/<ຮ້ານ>` | [ເຂົ້າໜ້າເປັດ](https://hakmaan.tokerrrzdev006.workers.dev/s/lungkham) · [ກາເຟ](https://hakmaan.tokerrrzdev006.workers.dev/s/phudoi) (ສັ່ງໄດ້ຕອນທີ່ POS ຂອງຮ້ານເປີດຢູ່) |
+| ຮ້ານ | `/pos` | ຕ້ອງເຂົ້າລະບົບ |
+| HAKMAAN | `/admin` | ຕ້ອງເຂົ້າລະບົບ ແລະ ໃຊ້ແອັບຢືນຢັນຕົວຕົນ |
 
-The whole interface is in Lao.
+ໜ້າຈໍທັງໝົດເປັນພາສາລາວ
 
-| Menu | Cart | Pickup number | Ready |
+| ເມນູ | ກະຕ່າ | ເລກຮັບອາຫານ | ພ້ອມຮັບ |
 | --- | --- | --- | --- |
-| ![Menu](screenshots/menu.png) | ![Cart](screenshots/cart.png) | ![Order](screenshots/order.png) | ![Ready](screenshots/ready.png) |
+| ![ເມນູ](screenshots/menu.png) | ![ກະຕ່າ](screenshots/cart.png) | ![ໃບອໍເດີ](screenshots/order.png) | ![ພ້ອມຮັບ](screenshots/ready.png) |
 
-![Selling at the counter](screenshots/pos-sell.png)
-![Orders](screenshots/pos-orders.png)
-![Sales of the month](screenshots/pos-sales.png)
+![ຂາຍໜ້າຮ້ານ](screenshots/pos-sell.png)
+![ອໍເດີ](screenshots/pos-orders.png)
+![ຍອດຂາຍຂອງເດືອນ](screenshots/pos-sales.png)
 ![Admin](screenshots/admin.png)
 
-## What it does
+## ເຮັດຫຍັງໄດ້ແດ່
 
-- **Guest:** menu with options and notes, cart, simulated payment, live order status, history on the phone without an account.
-- **POS:** counter sales with cash and change or QR, phone orders with sound, pickup status, part refunds, swapping a dish after payment, menu and shop settings, staff with PINs, opening float and cash count, sales by day, week and month.
-- **Admin:** adds shops, sends the owner a one-time link to set a password, prints the QR, resets PINs, cancels lost devices, suspends and deletes shops. Admin cannot see orders or sales.
+- **ລູກຄ້າ:** ເມນູພ້ອມຕົວເລືອກ ແລະ ໝາຍເຫດ ກະຕ່າ ຈ່າຍເງິນແບບຈຳລອງ ສະຖານະອໍເດີປ່ຽນເອງ ແລະ ປະຫວັດການສັ່ງໃນມືຖືໂດຍບໍ່ຕ້ອງມີບັນຊີ
+- **POS:** ຂາຍໜ້າຮ້ານດ້ວຍເງິນສົດພ້ອມເງິນທອນ ຫຼື QR ອໍເດີມືຖືພ້ອມສຽງ ສະຖານະຮັບອາຫານ ຄືນເງິນບາງລາຍການ ປ່ຽນເມນູຫຼັງຈ່າຍແລ້ວ ຕັ້ງຄ່າເມນູ ແລະ ຮ້ານ ພະນັກງານພ້ອມ PIN ເງິນຕັ້ງຕົ້ນ ແລະ ການນັບເງິນ ຍອດຂາຍລາຍວັນ ອາທິດ ແລະ ເດືອນ
+- **Admin:** ເພີ່ມຮ້ານ ສ້າງລິ້ງໃຊ້ຄັ້ງດຽວໃຫ້ເຈົ້າຂອງຮ້ານຕັ້ງລະຫັດຜ່ານ ພິມ QR ສ້າງ PIN ໃໝ່ ຍົກເລີກເຄື່ອງທີ່ເສຍ ໂຈະ ແລະ ລຶບຮ້ານ Admin ເບິ່ງອໍເດີ ຫຼື ຍອດຂາຍບໍ່ໄດ້
 
-## What is simulated
+## ສິ່ງທີ່ເປັນແບບຈຳລອງ
 
-- **Payment.** "Demo Bank" and the QR at the counter take no money, and say so on the screen.
-- **Printing.** Slips are shown on the screen. A button on the POS simulates a printer without paper.
-- **Sample shops.** `lungkham` and `phudoi` have made-up sales history.
-- **E-mail addresses** end in `.test` and receive nothing.
+- **ການຈ່າຍເງິນ** "Demo Bank" ແລະ QR ທີ່ເຄົາເຕີບໍ່ຕັດເງິນ ແລະ ບອກໄວ້ເທິງຈໍ
+- **ການພິມໃບ** ສະແດງໃບເທິງຈໍ ມີປຸ່ມໃນ POS ສຳລັບຈຳລອງເຄື່ອງພິມທີ່ເຈ້ຍໝົດ
+- **ຮ້ານຕົວຢ່າງ** `lungkham` ແລະ `phudoi` ມີຍອດຂາຍຍ້ອນຫຼັງແບບສົມມຸດ
+- **ອີເມວ** ລົງທ້າຍດ້ວຍ `.test` ແລະ ຮັບຫຍັງບໍ່ໄດ້
 
-## How it is built
+## ສ້າງແນວໃດ
 
-Next.js and TypeScript on Cloudflare Workers, Postgres, Auth, Realtime and Storage from Supabase, Tailwind CSS. Everything runs on free plans.
+Next.js ແລະ TypeScript ເທິງ Cloudflare Workers, Postgres, Auth, Realtime ແລະ Storage ຈາກ Supabase, Tailwind CSS ທັງໝົດໃຊ້ແຜນຟຣີ
 
-- **Postgres decides.** Prices, totals, pickup numbers, shop state, PINs and permissions are worked out in database functions. The browser sends what was chosen, never what it costs.
-- **No table is reachable from outside.** Tables live in a private schema. Browsers may only call the functions in `public`, and each one works out the shop from the device, session or order key it was given.
-- **Repeating is safe.** Every order, sale, refund and swap carries a key made once on the device, so a double press or a lost answer never counts twice. Pickup numbers come from a locked row, so they neither repeat nor skip.
-- **Live updates carry no data.** A ping says "something changed" and the receiver asks again through the normal checks.
-- **Pages are plain files.** `next build` writes them to `out/` and Cloudflare sends them without running code, so the free plan's 10 ms of CPU time per request is never in the way. A small Worker (`worker/`) only points shop links to their page, and does the jobs that need the secret key: pictures and logins.
+- **Postgres ເປັນຜູ້ຕັດສິນ** ລາຄາ ຍອດລວມ ເລກຮັບອາຫານ ສະຖານະຮ້ານ PIN ແລະ ສິດ ຄິດໄລ່ໃນຟັງຊັນຂອງຖານຂໍ້ມູນ ໜ້າເວັບສົ່ງແຕ່ສິ່ງທີ່ເລືອກ ບໍ່ເຄີຍສົ່ງລາຄາ
+- **ເຂົ້າເຖິງຕາຕະລາງຈາກພາຍນອກບໍ່ໄດ້** ຕາຕະລາງຢູ່ໃນ schema ປິດ ໜ້າເວັບເອີ້ນໄດ້ແຕ່ຟັງຊັນໃນ `public` ແລະ ແຕ່ລະຟັງຊັນຫາຮ້ານຈາກເຄື່ອງ ການເຂົ້າລະບົບ ຫຼື ກະແຈອໍເດີທີ່ໄດ້ຮັບ
+- **ເຮັດຊ້ຳໄດ້ຢ່າງປອດໄພ** ທຸກອໍເດີ ການຂາຍ ການຄືນເງິນ ແລະ ການປ່ຽນເມນູ ມີກະແຈທີ່ເຄື່ອງສ້າງເທື່ອດຽວ ກົດສອງເທື່ອ ຫຼື ຄຳຕອບເສຍກາງທາງຈຶ່ງບໍ່ນັບຊ້ຳ ເລກຮັບອາຫານມາຈາກແຖວທີ່ລັອກໄວ້ ຈຶ່ງບໍ່ຊ້ຳ ແລະ ບໍ່ຂ້າມ
+- **ການແຈ້ງປ່ຽນແປງບໍ່ມີຂໍ້ມູນຢູ່ໃນນັ້ນ** ມີແຕ່ບອກວ່າ "ມີບາງຢ່າງປ່ຽນ" ແລ້ວຜູ້ຮັບຖາມໃໝ່ຜ່ານການກວດສິດປົກກະຕິ
+- **ໜ້າເວັບເປັນໄຟລ໌ສຳເລັດຮູບ** `next build` ຂຽນໄວ້ໃນ `out/` ແລະ Cloudflare ສົ່ງໂດຍບໍ່ຕ້ອງແລ່ນໂຄ້ດ ຈຶ່ງບໍ່ຕິດຂີດຈຳກັດ CPU 10 ms ຕໍ່ຄຳຂໍຂອງແຜນຟຣີ Worker ນ້ອຍ (`worker/`) ພຽງແຕ່ພາລິ້ງຮ້ານໄປຫາໜ້າຂອງມັນ ແລະ ເຮັດວຽກທີ່ຕ້ອງໃຊ້ກະແຈລັບ ຄືຮູບ ແລະ ບັນຊີເຂົ້າລະບົບ
 
-| Folder | What is in it |
+| ໂຟນເດີ | ມີຫຍັງ |
 | --- | --- |
-| `supabase/migrations` | Tables, rules and all functions |
-| `src/customer`, `src/pos`, `src/admin` | The three apps |
-| `src/lib`, `src/ui`, `src/styles` | Shared code, parts and design tokens |
-| `src/app` | Pages |
-| `worker` | The small server part |
-| `scripts` | Sample shops, admin sign-in, server key |
-| `tests/db`, `tests/unit`, `tests/screens` | Database rules, colours, and the real app in a browser |
+| `supabase/migrations` | ຕາຕະລາງ ກົດ ແລະ ຟັງຊັນທັງໝົດ |
+| `src/customer`, `src/pos`, `src/admin` | ແອັບ 3 ຝັ່ງ |
+| `src/lib`, `src/ui`, `src/styles` | ໂຄ້ດ ຊິ້ນສ່ວນ ແລະ ຄ່າການອອກແບບທີ່ໃຊ້ຮ່ວມກັນ |
+| `src/app` | ໜ້າເວັບ |
+| `worker` | ສ່ວນ server ນ້ອຍໆ |
+| `scripts` | ຮ້ານຕົວຢ່າງ ການເຂົ້າລະບົບຂອງ Admin ແລະ ກະແຈ server |
+| `tests/db`, `tests/unit`, `tests/screens` | ກົດຂອງຖານຂໍ້ມູນ ສີ ແລະ ແອັບຈິງໃນບຣາວເຊີ |
 
-## Run it
+## ແລ່ນໃນເຄື່ອງ
 
-Needs Node 24. The app talks to the hosted database; its address and public key are in `src/lib/config.ts`.
+ຕ້ອງມີ Node 24 ແອັບຕໍ່ກັບຖານຂໍ້ມູນອອນລາຍ ທີ່ຢູ່ ແລະ ກະແຈສາທາລະນະຢູ່ໃນ `src/lib/config.ts`
 
 ```bash
 npm install
-npm run preview   # the site as it is deployed, on http://localhost:8787
+npm run preview   # ເວັບແບບດຽວກັບທີ່ deploy ຢູ່ http://localhost:8787
 ```
 
-While editing, `npm run dev` reloads by itself on port 3000. Start `npm run dev:api` next to it for picture uploads and the Admin forms.
+ຕອນແກ້ໂຄ້ດ `npm run dev` ໂຫຼດໃໝ່ເອງຢູ່ port 3000 ໃຫ້ເປີດ `npm run dev:api` ຄຽງກັນ ສຳລັບການອັບໂຫຼດຮູບ ແລະ ຟອມຂອງ Admin
 
-Checks that need no account:
+ການກວດທີ່ບໍ່ຕ້ອງມີບັນຊີ:
 
 ```bash
 npm run typecheck
@@ -74,29 +74,29 @@ npm test
 npm run build
 ```
 
-`npm test` runs the real migrations in a Postgres inside Node, so Docker is not needed.
+`npm test` ແລ່ນ migration ຈິງໃນ Postgres ທີ່ຢູ່ໃນ Node ຈຶ່ງບໍ່ຕ້ອງໃຊ້ Docker
 
-With access to the Supabase project (`npx supabase login`):
+ຖ້າມີສິດເຂົ້າໂປຣເຈັກ Supabase (`npx supabase login`):
 
 ```bash
-npm run server:key      # the key for pictures and logins, for Cloudflare and .env.local
-npm run samples:reset   # both sample shops back to the start; sign-ins go to .env.demo
-npm run admin:login     # sets the Admin password; the authenticator is set up at the next sign-in
-npm run test:screens    # browser tests with a temporary shop that is removed afterwards
+npm run server:key      # ກະແຈສຳລັບຮູບ ແລະ ບັນຊີ ໃຫ້ Cloudflare ແລະ .env.local
+npm run samples:reset   # ຄືນຮ້ານຕົວຢ່າງທັງສອງເປັນຄ່າເລີ່ມຕົ້ນ ລະຫັດຢູ່ໃນ .env.demo
+npm run admin:login     # ຕັ້ງລະຫັດຜ່ານ Admin ແລ້ວຕັ້ງແອັບຢືນຢັນຕົວຕົນຕອນເຂົ້າລະບົບຄັ້ງຕໍ່ໄປ
+npm run test:screens    # ເທສໃນບຣາວເຊີດ້ວຍຮ້ານຊົ່ວຄາວ ທີ່ຖືກລຶບຫຼັງຈາກນັ້ນ
 ```
 
-The browser tests use Microsoft Edge. Set `BROWSER_CHANNEL=chrome` for Chrome, and `BASE_URL=https://…` to test a deployed site.
+ເທສໃນບຣາວເຊີໃຊ້ Microsoft Edge ຕັ້ງ `BROWSER_CHANNEL=chrome` ເພື່ອໃຊ້ Chrome ແລະ `BASE_URL=https://…` ເພື່ອເທສເວັບທີ່ deploy ແລ້ວ
 
-## Deploy it yourself
+## Deploy ເອງ
 
-1. Make a Supabase project, put its URL and publishable key in `src/lib/config.ts`, then run `npx supabase db push --db-url <connection string>`.
-2. In Supabase Auth, turn sign-ups off and authenticator apps (TOTP) on.
-3. Connect the repository to a Cloudflare Worker named `hakmaan`. Build command `npm run cf:build`, deploy command `npm run cf:deploy`. Every push to `main` is deployed.
-4. Put the site address in `src/lib/config.ts`. QR codes use it.
-5. Run `npm run server:key`, `npm run samples:reset` and `npm run admin:login`.
+1. ສ້າງໂປຣເຈັກ Supabase ໃສ່ URL ແລະ publishable key ໃນ `src/lib/config.ts` ແລ້ວແລ່ນ `npx supabase db push --db-url <connection string>`
+2. ໃນ Supabase Auth ປິດການສະໝັກເອງ ແລະ ເປີດແອັບຢືນຢັນຕົວຕົນ (TOTP)
+3. ຕໍ່ repository ເຂົ້າກັບ Cloudflare Worker ຊື່ `hakmaan` ຄຳສັ່ງ build ແມ່ນ `npm run cf:build` ຄຳສັ່ງ deploy ແມ່ນ `npm run cf:deploy` ທຸກເທື່ອທີ່ push ຂຶ້ນ `main` ຈະ deploy ເອງ
+4. ໃສ່ທີ່ຢູ່ເວັບໃນ `src/lib/config.ts` QR ຈະໃຊ້ທີ່ຢູ່ນີ້
+5. ແລ່ນ `npm run server:key`, `npm run samples:reset` ແລະ `npm run admin:login`
 
-## Limits
+## ຂໍ້ຈຳກັດ
 
-- The free database sleeps after a week without visitors and has to be woken up in the Supabase dashboard.
-- There is no limit on how many simulated orders one phone can place, because no money moves. Real payments would need one.
-- One currency (kip) and one language (Lao).
+- ຖານຂໍ້ມູນຟຣີຈະຫຼັບຖ້າບໍ່ມີຄົນເຂົ້າ 1 ອາທິດ ແລະ ຕ້ອງໄປປຸກໃນ dashboard ຂອງ Supabase
+- ບໍ່ຈຳກັດຈຳນວນອໍເດີຈຳລອງຕໍ່ມືຖື ເພາະບໍ່ມີເງິນຈິງ ຖ້າຮັບເງິນຈິງຕ້ອງມີຂີດຈຳກັດ
+- ໃຊ້ສະກຸນເງິນດຽວ (ກີບ) ແລະ ພາສາດຽວ (ລາວ)
