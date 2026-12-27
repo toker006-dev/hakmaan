@@ -4,7 +4,9 @@ import type { TestDb } from './setup';
 
 let t: TestDb;
 let s: Shop;
-beforeEach(async () => { ({ t, shop: s } = await setup()); });
+beforeEach(async () => {
+  ({ t, shop: s } = await setup());
+});
 
 describe('price', () => {
   test('is worked out by the server from size, options and quantity; the note is free', async () => {
@@ -123,8 +125,7 @@ describe('privacy', () => {
     const o = await s.buy(key(1), [s.line(s.tea)]);
     const mine = (keys: string[], slug = s.slug) => t.call('my_orders', { p_slug: slug, p_keys: keys });
     expect(await mine([key(9), key(1)])).toMatchObject([{ no: 1, i: 1 }]);
-    for (const guess of [key(2), o.bill, String(o.no), o.topic.replace('order:', ''), ''])
-      expect(await mine([guess])).toEqual([]);
+    for (const guess of [key(2), o.bill, String(o.no), o.topic.replace('order:', ''), '']) expect(await mine([guess])).toEqual([]);
     await expect(t.call('pay_current', { p_key: o.bill })).rejects.toThrow('bad_key');
   });
   test('the customer copy has no staff names or reasons', async () => {

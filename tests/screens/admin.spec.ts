@@ -74,7 +74,12 @@ test('G2-G7 a new shop from invite to first order, then PIN, device, suspend, ow
   await admin.getByLabel('ເບີໂທ').fill('020 5555 1234');
   await admin.locator('#em').fill(`${NEW}@hakmaan.test`);
   const submit = admin.locator('dialog button.primary');
-  for (const [slug, reason] of [['ab', '3 ຫາ 20'], ['-abc', '3 ຫາ 20'], ['a b c', '3 ຫາ 20'], ['lungkham', 'ມີຮ້ານໃຊ້ຊື່ນີ້ແລ້ວ']]) {
+  for (const [slug, reason] of [
+    ['ab', '3 ຫາ 20'],
+    ['-abc', '3 ຫາ 20'],
+    ['a b c', '3 ຫາ 20'],
+    ['lungkham', 'ມີຮ້ານໃຊ້ຊື່ນີ້ແລ້ວ'],
+  ]) {
     await admin.locator('#sl').fill(slug);
     await submit.click();
     await expect(admin.locator('dialog [role=alert]')).toContainText(reason);
@@ -151,7 +156,10 @@ test('G2-G7 a new shop from invite to first order, then PIN, device, suspend, ow
 
   // G7: the admin's own key cannot reach orders or sales
   const token = await accessToken(admin);
-  for (const [name, args] of [['pos_sales', { p_device: '', p_session: '', p_period: 'day', p_day: null }], ['pos_sync', { p_device: '', p_session: '', p_active: false, p_menu_rev: 0, p_orders_rev: 0 }]] as const) {
+  for (const [name, args] of [
+    ['pos_sales', { p_device: '', p_session: '', p_period: 'day', p_day: null }],
+    ['pos_sync', { p_device: '', p_session: '', p_active: false, p_menu_rev: 0, p_orders_rev: 0 }],
+  ] as const) {
     const answer = await rpc<{ device?: boolean }>(name, args, token).catch((e) => e.message);
     expect(typeof answer === 'string' ? answer : answer.device).not.toBe(true);
     expect(JSON.stringify(answer)).not.toContain('net');

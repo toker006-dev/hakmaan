@@ -255,9 +255,13 @@ test('A5 double press, refresh while paying and two tabs make one order', async 
   const m = await menu();
   const egg = m.items.find((i) => i.name === 'ໄຂ່ຕົ້ມ')!;
   const again = randomKey();
-  const start = await Promise.all(Array.from({ length: 5 }, () => rpc<{ id: string }>('pay_start', { p_slug: SLUG, p_key: again, p_lines: [{ id: egg.id, qty: 1, options: [], note: '' }], p_type: 'here' })));
+  const start = await Promise.all(
+    Array.from({ length: 5 }, () => rpc<{ id: string }>('pay_start', { p_slug: SLUG, p_key: again, p_lines: [{ id: egg.id, qty: 1, options: [], note: '' }], p_type: 'here' })),
+  );
   expect(new Set(start.map((s) => s.id)).size).toBe(1);
-  const paid = await Promise.all(Array.from({ length: 10 }, () => rpc<{ status: string; order: { bill: string } }>('pay_confirm', { p_key: again, p_payment: start[0].id, p_result: 'ok' })));
+  const paid = await Promise.all(
+    Array.from({ length: 10 }, () => rpc<{ status: string; order: { bill: string } }>('pay_confirm', { p_key: again, p_payment: start[0].id, p_result: 'ok' })),
+  );
   expect(new Set(paid.map((p) => p.order.bill)).size).toBe(1);
   expect(key).toHaveLength(1);
 });

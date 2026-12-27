@@ -114,7 +114,15 @@ describe('orders', () => {
   test('move one step at a time, both ways', async () => {
     const o = (await s.sell(staff, [s.line(s.tea)], 15000)).id;
     await expect(set(o, 'cook', 'done')).rejects.toThrow('bad_status');
-    for (const [a, b] of [['cook', 'ready'], ['ready', 'done'], ['done', 'ready'], ['ready', 'miss'], ['miss', 'ready'], ['ready', 'cook']]) await set(o, a, b);
+    for (const [a, b] of [
+      ['cook', 'ready'],
+      ['ready', 'done'],
+      ['done', 'ready'],
+      ['ready', 'miss'],
+      ['miss', 'ready'],
+      ['ready', 'cook'],
+    ])
+      await set(o, a, b);
     await expect(set(o, 'ready', 'done')).rejects.toThrow('status_changed');
     await expect(set(o, 'cook', 'refund')).rejects.toThrow('bad_status');
   });
@@ -146,8 +154,7 @@ describe('orders', () => {
 });
 
 describe('refunds', () => {
-  const refund = (o: Json, items: Json[], reason = 'ເຮັດຜິດ', ref = uuid()) =>
-    s.pos(staff, 'pos_refund', { p_ref: ref, p_order: o.id, p_items: items, p_reason: reason });
+  const refund = (o: Json, items: Json[], reason = 'ເຮັດຜິດ', ref = uuid()) => s.pos(staff, 'pos_refund', { p_ref: ref, p_order: o.id, p_items: items, p_reason: reason });
   test('part of a bill, with a reason and a name; never twice or too much', async () => {
     const o = await s.sell(staff, [s.line(s.tea, 3), s.line(s.cola)], 60000);
     const ref = uuid();
@@ -155,11 +162,19 @@ describe('refunds', () => {
     expect(await refund(o, [{ id: itemOf(o), qty: 2 }], undefined, ref)).toEqual(a);
     expect(a.refunds).toMatchObject([{ amount: 30000, by: 'Noy', reason: 'ເຮັດຜິດ', what: 'Tea × 2' }]);
     await expect(refund(o, [{ id: itemOf(o), qty: 2 }])).rejects.toThrow('refund_too_much');
-    await expect(refund(o, [{ id: itemOf(o), qty: 1 }, { id: itemOf(o), qty: 1 }])).rejects.toThrow('refund_too_much');
+    await expect(
+      refund(o, [
+        { id: itemOf(o), qty: 1 },
+        { id: itemOf(o), qty: 1 },
+      ]),
+    ).rejects.toThrow('refund_too_much');
     await expect(refund(o, [{ id: itemOf(o), qty: -1 }])).rejects.toThrow('bad_quantity');
     await expect(refund(o, [{ id: itemOf(o), qty: 1 }], ' ')).rejects.toThrow('reason_required');
     await expect(refund(o, [])).rejects.toThrow('bad_lines');
-    const rest = await refund(o, [{ id: itemOf(o), qty: 1 }, { id: itemOf(o, 1), qty: 1 }]);
+    const rest = await refund(o, [
+      { id: itemOf(o), qty: 1 },
+      { id: itemOf(o, 1), qty: 1 },
+    ]);
     expect(rest.status).toBe('refund');
     expect(await t.one(`select sum(amount)::int from app.refunds`)).toBe(60000);
   });
@@ -184,7 +199,10 @@ describe('changing a dish', () => {
     const r = await swap(o, 1, to, 30000, 'cash', 50000, undefined, ref);
     expect(await swap(o, 1, to, 30000, 'cash', 50000, undefined, ref)).toEqual(r);
     expect(r).toMatchObject({ ok: true, order: { no: o.no, bill: o.bill, status: 'cook', total: 60000, base: 30000, printed: true } });
-    expect(r.order.items.map((i: Json) => [i.name, i.qty])).toEqual([['Tea', 1], ['Duck', 1]]);
+    expect(r.order.items.map((i: Json) => [i.name, i.qty])).toEqual([
+      ['Tea', 1],
+      ['Duck', 1],
+    ]);
     expect(r.order.swaps).toMatchObject([{ from: 'Tea × 1', to: 'Duck × 1', diff: 30000, pay: 'cash', by: 'Noy' }]);
   });
   test('cheaper: the difference goes back, using the price really paid', async () => {
@@ -228,12 +246,27 @@ describe('opening, closing and the cash drawer', () => {
     const o = await s.sell(staff, [s.line(s.tea, 2)], 30000, 'cash', 50000);
     await s.sell(staff, [s.line(s.tea)], 15000, 'scan', null);
     await s.pos(staff, 'pos_refund', { p_ref: uuid(), p_order: o.id, p_items: [{ id: itemOf(o), qty: 1 }], p_reason: 'x' });
-    await s.pos(staff, 'pos_swap', { p_ref: uuid(), p_order: o.id, p_item: itemOf(o), p_qty: 1, p_new: s.line(s.duck, 1, [s.small]), p_diff: 30000, p_pay: 'cash', p_reason: 'x', p_cash: 30000 });
+    await s.pos(staff, 'pos_swap', {
+      p_ref: uuid(),
+      p_order: o.id,
+      p_item: itemOf(o),
+      p_qty: 1,
+      p_new: s.line(s.duck, 1, [s.small]),
+      p_diff: 30000,
+      p_pay: 'cash',
+      p_reason: 'x',
+      p_cash: 30000,
+    });
     const check = (n: number) => s.pos(staff, 'pos_check_till', { p_counted: n });
     expect(await check(245000)).toMatchObject({ float: 200000, cashIn: 60000, cashOut: 15000, expected: 245000, diff: 0 });
     expect((await check(240000)).diff).toBe(-5000);
     await s.pos(staff, 'pos_close', { p_counted: 250000, p_note: 'tip' });
-    expect((await t.sql(`select expected::int, counted::int, note, staff_name from app.till_counts`))[0]).toEqual({ expected: 245000, counted: 250000, note: 'tip', staff_name: 'Noy' });
+    expect((await t.sql(`select expected::int, counted::int, note, staff_name from app.till_counts`))[0]).toEqual({
+      expected: 245000,
+      counted: 250000,
+      note: 'tip',
+      staff_name: 'Noy',
+    });
     await asOwner();
     await s.pos(owner, 'pos_set_float', { p_float: 210000 });
     expect(await t.one(`select expected::int from app.till_counts`)).toBe(255000);
@@ -275,9 +308,20 @@ describe('menu and settings', () => {
   });
   test('option groups keep the ids of options that stay', async () => {
     await asOwner();
-    await s.pos(owner, 'pos_save_group', { p_group: s.size, p_name: 'Size', p_required: true, p_options: [{ id: s.large, name: 'Large', price: 12000 }, { name: 'XL', price: 20000 }] });
+    await s.pos(owner, 'pos_save_group', {
+      p_group: s.size,
+      p_name: 'Size',
+      p_required: true,
+      p_options: [
+        { id: s.large, name: 'Large', price: 12000 },
+        { name: 'XL', price: 20000 },
+      ],
+    });
     const g = (await t.call('shop_menu', { p_slug: s.slug })).groups[0];
-    expect(g.options).toMatchObject([{ id: s.large, name: 'Large', price: 12000, default: true }, { name: 'XL', default: false }]);
+    expect(g.options).toMatchObject([
+      { id: s.large, name: 'Large', price: 12000, default: true },
+      { name: 'XL', default: false },
+    ]);
   });
   test('a picture must be an uploaded file of this shop', async () => {
     await asOwner();
@@ -288,13 +332,20 @@ describe('menu and settings', () => {
   });
   test('staff cannot use any owner command', async () => {
     const calls: [string, Json][] = [
-      ['pos_add_staff', { p_name: 'x', p_pin: '7391' }], ['pos_reset_pin', { p_staff: s.staffId, p_pin: '7391' }],
-      ['pos_set_staff_disabled', { p_staff: s.staffId, p_disabled: true }], ['pos_save_item', { p_item: null, p_data: data() }],
-      ['pos_delete_item', { p_item: s.tea }], ['pos_save_category', { p_category: null, p_name: 'x', p_icon: 'x' }],
-      ['pos_move_category', { p_category: s.cat, p_up: true }], ['pos_delete_category', { p_category: s.cat }],
+      ['pos_add_staff', { p_name: 'x', p_pin: '7391' }],
+      ['pos_reset_pin', { p_staff: s.staffId, p_pin: '7391' }],
+      ['pos_set_staff_disabled', { p_staff: s.staffId, p_disabled: true }],
+      ['pos_save_item', { p_item: null, p_data: data() }],
+      ['pos_delete_item', { p_item: s.tea }],
+      ['pos_save_category', { p_category: null, p_name: 'x', p_icon: 'x' }],
+      ['pos_move_category', { p_category: s.cat, p_up: true }],
+      ['pos_delete_category', { p_category: s.cat }],
       ['pos_save_group', { p_group: null, p_name: 'x', p_required: true, p_options: [{ name: 'a', price: 0 }] }],
-      ['pos_save_shop', { p_name: 'x', p_hours: '', p_announcement: '', p_color: '#000000' }], ['pos_set_image', { p_kind: 'cover', p_path: null }],
-      ['pos_upload_target', {}], ['pos_sales', { p_period: 'day' }], ['pos_sales_bills', { p_from: '2026-01-01', p_to: '2026-12-31', p_query: '', p_filter: 'all' }],
+      ['pos_save_shop', { p_name: 'x', p_hours: '', p_announcement: '', p_color: '#000000' }],
+      ['pos_set_image', { p_kind: 'cover', p_path: null }],
+      ['pos_upload_target', {}],
+      ['pos_sales', { p_period: 'day' }],
+      ['pos_sales_bills', { p_from: '2026-01-01', p_to: '2026-12-31', p_query: '', p_filter: 'all' }],
     ];
     for (const [name, args] of calls) await expect(s.pos(staff, name, args), name).rejects.toThrow('owner_only');
   });

@@ -10,7 +10,9 @@ let migrated: Promise<File | Blob> | undefined;
 async function migrate() {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(readFileSync('tests/db/supabase-stub.sql', 'utf8'));
-  for (const file of readdirSync('supabase/migrations').filter((f) => f.endsWith('.sql')).sort()) {
+  for (const file of readdirSync('supabase/migrations')
+    .filter((f) => f.endsWith('.sql'))
+    .sort()) {
     try {
       await db.exec(readFileSync(`supabase/migrations/${file}`, 'utf8'));
     } catch (e) {

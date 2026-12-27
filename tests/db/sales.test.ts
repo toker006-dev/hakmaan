@@ -5,7 +5,9 @@ import type { TestDb } from './setup';
 type Json = any; // eslint-disable-line
 let t: TestDb;
 let s: Shop;
-beforeEach(async () => { ({ t, shop: s } = await setup()); });
+beforeEach(async () => {
+  ({ t, shop: s } = await setup());
+});
 
 const owner = () => s.login('owner');
 const report = async (period: string, day: string | null = null) => s.pos(await owner(), 'pos_sales', { p_period: period, p_day: day });
@@ -24,7 +26,16 @@ async function busyMorning() {
   await s.pos(x, 'pos_refund', { p_ref: uuid(), p_order: gone.id, p_items: [{ id: gone.items[0].id, qty: 1 }], p_reason: 'x' });
   // A bill paid by scan, but the difference moves in cash - both directions.
   await s.pos(x, 'pos_swap', { p_ref: uuid(), p_order: scan.id, p_item: scan.items[0].id, p_qty: 1, p_new: s.line(s.tea), p_diff: -30000, p_pay: 'cash', p_reason: 'x' });
-  await s.pos(x, 'pos_swap', { p_ref: uuid(), p_order: cash.id, p_item: cash.items[0].id, p_qty: 1, p_new: s.line(s.duck, 1, [s.large]), p_diff: 40000, p_pay: 'scan', p_reason: 'x' });
+  await s.pos(x, 'pos_swap', {
+    p_ref: uuid(),
+    p_order: cash.id,
+    p_item: cash.items[0].id,
+    p_qty: 1,
+    p_new: s.line(s.duck, 1, [s.large]),
+    p_diff: 40000,
+    p_pay: 'scan',
+    p_reason: 'x',
+  });
   return phone;
 }
 
@@ -44,7 +55,12 @@ test('every figure on the page adds up to the bills', async () => {
     expect(sum(r.top, (i) => i.amount)).toBe(net);
     expect(r.refunded).toBe(30000);
     expect(r.refundCount).toBe(2);
-    expect(-sum(r.changes.filter((c: Json) => c.kind === 'refund'), (c) => c.amount)).toBe(r.refunded);
+    expect(
+      -sum(
+        r.changes.filter((c: Json) => c.kind === 'refund'),
+        (c) => c.amount,
+      ),
+    ).toBe(r.refunded);
     expect(sum(b.bills, (x) => x.base) + sum(r.changes, (c) => c.amount)).toBe(net);
   }
 });
@@ -68,7 +84,10 @@ test('compares with the same time of the previous period, and only when it is co
   await t.setNow(NOON);
   const day = await report('day');
   expect(day).toMatchObject({ complete: true, live: true, now: { net: 30000 }, before: { net: 15000, bills: 1 } });
-  expect(day.hours).toEqual([{ hour: 11, now: 30000, before: 15000 }, { hour: 13, now: 0, before: 75000 }]);
+  expect(day.hours).toEqual([
+    { hour: 11, now: 30000, before: 15000 },
+    { hour: 13, now: 0, before: 75000 },
+  ]);
   expect((await report('week')).complete).toBe(false);
   expect((await report('day', '2026-12-27')).complete).toBe(false);
   const later = await report('day', '2027-05-01');

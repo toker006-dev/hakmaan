@@ -26,14 +26,19 @@ test.beforeAll(async ({ browser }) => {
 /** Sells what is on the bill and returns the pickup number. */
 async function sell(pay: 'cash' | 'scan', cash?: string) {
   await pos.locator('.bill .choice', { hasText: 'ກັບບ້ານ' }).click();
-  await pos.locator('.bill').getByRole('button', { name: pay === 'cash' ? 'ເງິນສົດ' : 'ສະແກນ' }).click();
+  await pos
+    .locator('.bill')
+    .getByRole('button', { name: pay === 'cash' ? 'ເງິນສົດ' : 'ສະແກນ' })
+    .click();
   if (pay === 'cash') {
     if (cash) await pos.locator('#got').fill(cash);
     else await press('ພໍດີ');
     await press('ຮັບເງິນແລ້ວ');
   } else await press('ຈຳລອງ: ຈ່າຍແລ້ວ');
   await expect(dialog().getByRole('heading', { name: 'ຮັບເງິນແລ້ວ' })).toBeVisible();
-  return (await dialog().getByText(/^ເລກຮັບອາຫານ/).textContent())!.match(/\d{3}/)![0];
+  return (await dialog()
+    .getByText(/^ເລກຮັບອາຫານ/)
+    .textContent())!.match(/\d{3}/)![0];
 }
 const card = (no: string) => pos.locator('.order-card', { hasText: no }).first();
 async function details(no: string) {
@@ -147,11 +152,20 @@ test('C5 staff see no owner pages and the API refuses them', async ({ browser })
   const k = await posKeys(page);
   const id = randomKey().replace(/^(.{8})(.{4})(.{4})(.{4})(.{12}).*/, '$1-$2-$3-$4-$5');
   const calls: [string, object][] = [
-    ['pos_sales', { p_period: 'day' }], ['pos_sales_bills', { p_from: '2026-01-01', p_to: '2026-01-02', p_query: '', p_filter: 'all' }],
-    ['pos_add_staff', { p_name: 'x', p_pin: '7391' }], ['pos_reset_pin', { p_staff: id, p_pin: '7391' }], ['pos_set_staff_disabled', { p_staff: id, p_disabled: true }],
-    ['pos_save_shop', { p_name: 'x', p_hours: '', p_announcement: '', p_color: '#000000' }], ['pos_save_item', { p_item: null, p_data: {} }], ['pos_delete_item', { p_item: id }],
-    ['pos_save_category', { p_category: null, p_name: 'x', p_icon: 'none' }], ['pos_delete_category', { p_category: id }], ['pos_move_category', { p_category: id, p_up: true }],
-    ['pos_save_group', { p_group: null, p_name: 'x', p_required: true, p_options: [] }], ['pos_set_image', { p_kind: 'cover', p_path: null }], ['pos_upload_target', {}],
+    ['pos_sales', { p_period: 'day' }],
+    ['pos_sales_bills', { p_from: '2026-01-01', p_to: '2026-01-02', p_query: '', p_filter: 'all' }],
+    ['pos_add_staff', { p_name: 'x', p_pin: '7391' }],
+    ['pos_reset_pin', { p_staff: id, p_pin: '7391' }],
+    ['pos_set_staff_disabled', { p_staff: id, p_disabled: true }],
+    ['pos_save_shop', { p_name: 'x', p_hours: '', p_announcement: '', p_color: '#000000' }],
+    ['pos_save_item', { p_item: null, p_data: {} }],
+    ['pos_delete_item', { p_item: id }],
+    ['pos_save_category', { p_category: null, p_name: 'x', p_icon: 'none' }],
+    ['pos_delete_category', { p_category: id }],
+    ['pos_move_category', { p_category: id, p_up: true }],
+    ['pos_save_group', { p_group: null, p_name: 'x', p_required: true, p_options: [] }],
+    ['pos_set_image', { p_kind: 'cover', p_path: null }],
+    ['pos_upload_target', {}],
   ];
   for (const [name, args] of calls) await expect(rpc(name, { ...k, ...args }), name).rejects.toThrow('owner_only');
   await context.close();
@@ -419,7 +433,9 @@ test('E2 dishes: add with picture, option group, edit, best seller, sold out; th
   await pos.locator('#c1').selectOption({ label: 'ເຄື່ອງດື່ມ' });
   await pos.locator('#d1').fill('ສົດຊື່ນ');
   await dialog().getByRole('button', { name: 'ນ້ຳແຂງ' }).click();
-  await dialog().locator('input[type=file]').setInputFiles({ name: 'p.png', mimeType: 'image/png', buffer: await pos.screenshot() });
+  await dialog()
+    .locator('input[type=file]')
+    .setInputFiles({ name: 'p.png', mimeType: 'image/png', buffer: await pos.screenshot() });
   await expect(dialog().locator('img')).toBeVisible();
   await press('ບັນທຶກ');
   await expect(dialog()).toHaveCount(0, { timeout: 20_000 });
