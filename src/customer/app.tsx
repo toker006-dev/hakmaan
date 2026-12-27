@@ -28,7 +28,12 @@ export function CustomerApp({ slug }: { slug: string }) {
   const [view, setView] = useState<View>('menu');
   const [offline, setOffline] = useState(false);
   const [draft, setDraft] = useState<{ line: Line; at: number } | null>(null);
-  const [payment, setPayment] = useState<Payment | null>(null);
+  const [payment, putPayment] = useState<Payment | null>(null);
+  const open = useRef(false); // a payment is being made or shown
+  const setPayment = useCallback((p: Payment | null) => {
+    open.current = !!p;
+    putPayment(p);
+  }, []);
   const [bill, setBill] = useState('');
   const rev = useRef(0);
   const menuScroll = useRef(0);
@@ -80,7 +85,7 @@ export function CustomerApp({ slug }: { slug: string }) {
       setBill(order.bill);
       go('order', true);
     },
-    [save],
+    [save, setPayment],
   );
 
   const accept = useCallback(
@@ -90,7 +95,7 @@ export function CustomerApp({ slug }: { slug: string }) {
       else return false;
       return true;
     },
-    [finish],
+    [finish, setPayment],
   );
 
   // ---------- start: also picks up a payment that was open when the page was closed or refreshed ----------
@@ -112,11 +117,14 @@ export function CustomerApp({ slug }: { slug: string }) {
     } else if (paying) go('cart', true);
     else if (first === 'order') go('history', true);
 
-    const changed = () =>
+    const changed = () => {
+      // The back button can lead to a payment that is over.
+      if (['pay', 'bank', 'checking'].includes(viewNow()) && !open.current) return go(load(slug).cart.length ? 'cart' : 'history', true);
       setView((from) => {
         if (from === 'menu') menuScroll.current = scrollY;
         return viewNow();
       });
+    };
     setView(viewNow());
     addEventListener('hashchange', changed);
     const stop = onOtherTab(slug, () => {
@@ -160,20 +168,23 @@ export function CustomerApp({ slug }: { slug: string }) {
   const exists = !!shop;
   useEffect(() => (exists ? listen(`shop:${slug}`, loadShop) : undefined), [exists, slug, loadShop]);
 
+  // Finished orders can still change for a while: put back a step, or refunded.
+  const cooking = orders.some(active);
   const topics = orders
-    .filter(active)
+    .filter((o) => active(o) || Date.now() - Date.parse(o.at) < 12 * 3_600_000)
+    .slice(-10)
     .map((o) => o.topic)
     .sort()
     .join(' ');
   useEffect(() => {
     if (!topics) return;
     const stops = topics.split(' ').map((t) => listen(t, loadOrders));
-    const timer = setInterval(() => document.visibilityState === 'visible' && loadOrders(), 10_000);
+    const timer = setInterval(() => document.visibilityState === 'visible' && loadOrders(), cooking ? 10_000 : 30_000);
     return () => {
       stops.forEach((s) => s());
       clearInterval(timer);
     };
-  }, [topics, loadOrders]);
+  }, [topics, cooking, loadOrders]);
   useEffect(() => {
     const back = () => {
       if (document.visibilityState === 'visible') {
@@ -198,13 +209,16 @@ export function CustomerApp({ slug }: { slug: string }) {
     });
     if (!now.cart.length || !now.type) return;
     setPayment(null);
+    open.current = true;
     go('pay');
     try {
       const answer = await rpc<PayAnswer>('pay_start', { p_slug: slug, p_key: now.payKey, p_lines: now.cart, p_type: now.type });
       if (accept(answer)) return;
       await loadShop();
+      open.current = false;
       go('cart', true);
     } catch (e) {
+      open.current = false;
       if (e instanceof ApiError) {
         rev.current = 0;
         await loadShop();
@@ -248,7 +262,7 @@ export function CustomerApp({ slug }: { slug: string }) {
   const expired = useCallback(() => {
     setPayment(null);
     go('late', true);
-  }, []);
+  }, [setPayment]);
 
   // ---------- screens ----------
   if (shop === null)
