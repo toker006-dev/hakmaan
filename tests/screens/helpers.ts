@@ -78,3 +78,16 @@ export async function orderAndPay(page: Page, type: 'ກິນຢູ່ນີ້
   await expect(page.locator('.slip .no')).toBeVisible();
   return (await page.locator('.slip .no').textContent())!;
 }
+
+/** The keys of a signed-in POS, for calling the database directly like an attacker would. */
+export const posKeys = (page: Page) =>
+  page.evaluate(() => ({ p_device: localStorage.getItem('hakmaan-pos:device')!, p_session: sessionStorage.getItem('hakmaan-pos:session')! }));
+export const randomKey = () => Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, '0')).join('');
+/** Puts a dish on the POS bill by name, with the options that are chosen already unless told otherwise. */
+export async function addToBill(page: Page, dish: string, choose: string[] = []) {
+  await page.locator('.menu-card', { hasText: dish }).first().click();
+  for (const option of choose) await page.locator('dialog .ops .choice', { hasText: new RegExp(`^${option}`) }).click();
+  await page.locator('dialog').getByRole('button', { name: 'ໃສ່ບິນ' }).click();
+  await expect(page.locator('dialog')).toHaveCount(0);
+}
+export const kipOf = (text: string | null) => Number(text!.replace(/[^\d]/g, ''));
