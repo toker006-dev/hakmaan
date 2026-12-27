@@ -7,8 +7,8 @@ export const PHONE = { width: 390, height: 844 };
 export const TABLET = { width: 1180, height: 820 };
 
 const devices: Partial<Record<string, string>> = {};
-/** A POS on a device that is registered once per test run. */
-export async function openPos(browser: Browser, who: 'OWNER' | 'STAFF1' = 'OWNER', viewport = TABLET, device = 'one') {
+/** A POS that asks who is there. Each device is registered once per test run; one person at a time can use a device. */
+export async function openGate(browser: Browser, viewport = TABLET, device = 'one') {
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
   await page.goto('/pos');
@@ -23,8 +23,12 @@ export async function openPos(browser: Browser, who: 'OWNER' | 'STAFF1' = 'OWNER
     await expect(page.getByText('ໃຜກຳລັງໃຊ້ງານ?')).toBeVisible();
     devices[device] = (await page.evaluate(() => localStorage.getItem('hakmaan-pos:device')))!;
   }
-  await signIn(page, who);
   return { context, page };
+}
+export async function openPos(browser: Browser, who: 'OWNER' | 'STAFF1' = 'OWNER', viewport = TABLET, device = 'one') {
+  const opened = await openGate(browser, viewport, device);
+  await signIn(opened.page, who);
+  return opened;
 }
 export async function signIn(page: Page, who: 'OWNER' | 'STAFF1' | 'STAFF2') {
   const people = page.locator('.person');

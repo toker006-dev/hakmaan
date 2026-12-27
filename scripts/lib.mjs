@@ -20,6 +20,8 @@ function supabase(...args) {
 }
 
 export const sql = (query) => supabase('db', 'query', `--remote=${ref}`, '--yes', query);
+/** The first column of the first row, as text. Give it one-column queries. */
+export const value = (query) => supabase('db', 'query', `--remote=${ref}`, '--yes', '--output', 'csv', query).trim().split(/\r?\n/).at(-1);
 
 /** The secret key is read when needed and never written down or printed. */
 export function secretKey() {
