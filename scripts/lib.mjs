@@ -4,9 +4,9 @@ import { randomInt } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
 
 // Everything here runs on the owner's computer, signed in with `npx supabase login`.
-const config = readFileSync('wrangler.jsonc', 'utf8');
-export const url = config.match(/"SUPABASE_URL":\s*"([^"]+)"/)[1];
-export const publishableKey = config.match(/"SUPABASE_PUBLISHABLE_KEY":\s*"([^"]+)"/)[1];
+const config = readFileSync('src/lib/config.ts', 'utf8');
+export const url = config.match(/SUPABASE_URL = '([^']+)'/)[1];
+export const publishableKey = config.match(/SUPABASE_KEY = '([^']+)'/)[1];
 const ref = new URL(url).hostname.split('.')[0];
 
 function supabase(...args) {

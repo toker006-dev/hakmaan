@@ -1,19 +1,16 @@
-import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
+import type { Metadata, Viewport } from 'next';
+import { Noto_Sans_Lao } from 'next/font/google';
+import '@/styles/globals.css';
 
-export const metadata: Metadata = {
-  title: "HAKMAAN",
-  robots: { index: false, follow: false },
-};
+const lao = Noto_Sans_Lao({ subsets: ['lao', 'latin'], weight: ['400', '600', '700'], variable: '--font-noto-lao', display: 'swap' });
 
-export const viewport: Viewport = { colorScheme: "light" };
+export const metadata: Metadata = { title: 'HAKMAAN', robots: { index: false, follow: false } };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, colorScheme: 'only light', themeColor: '#ffffff' };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="lo">
-      <body style={{ margin: 0, background: "#fff", color: "#111", fontFamily: "system-ui, sans-serif" }}>
-        {children}
-      </body>
+    <html lang="lo" className={lao.variable}>
+      <body>{children}</body>
     </html>
   );
 }

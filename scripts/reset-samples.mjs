@@ -9,10 +9,7 @@ for (const [slug, menu] of Object.entries(menus)) {
   const name = slug.toUpperCase();
   const email = demoValue(`${name}_EMAIL`, () => `${slug}@hakmaan.test`);
   const password = demoValue(`${name}_PASSWORD`, randomPassword);
-  const pins = [
-    demoValue(`${name}_OWNER_PIN`, () => randomPin(6)),
-    ...menu.staff.map((_, i) => demoValue(`${name}_STAFF${i + 1}_PIN`, () => randomPin(4))),
-  ];
+  const pins = [demoValue(`${name}_OWNER_PIN`, () => randomPin(6)), ...menu.staff.map((_, i) => demoValue(`${name}_STAFF${i + 1}_PIN`, () => randomPin(4)))];
   await ensureUser(admin, email, { password, app_metadata: { password_set: true } });
   const data = JSON.stringify({ ...menu, slug, email, pins }).replaceAll("'", "''");
   const orders = sql(`select app.reset_sample('${data}'::jsonb) as orders`).match(/"orders":\s*(\d+)/)?.[1];

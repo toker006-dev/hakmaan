@@ -1,0 +1,43 @@
+import { ApiError } from './api';
+
+/** What people read when the server says no. The codes come from `perform fail('…')` in the database. */
+const TEXT: Record<string, string> = {
+  admin_only: 'ບັນຊີນີ້ບໍ່ມີສິດເຂົ້າ',
+  bad_amount: 'ຈຳນວນເງິນບໍ່ຖືກຕ້ອງ',
+  bad_image: 'ເປີດຮູບນີ້ບໍ່ໄດ້',
+  bad_pin: 'PIN ບໍ່ຖືກຕ້ອງ',
+  bad_quantity: 'ຈຳນວນບໍ່ຖືກຕ້ອງ',
+  category_in_use: 'ລຶບບໍ່ໄດ້ ເພາະຍັງມີເມນູໃນໝວດນີ້',
+  closed: 'ຮ້ານປິດຢູ່ ກະລຸນາເປີດຮ້ານກ່ອນ',
+  device_required: 'ເຄື່ອງນີ້ຍັງບໍ່ໄດ້ລົງທະບຽນ',
+  float_required: 'ກະລຸນາໃສ່ເງິນຕັ້ງຕົ້ນກ່ອນ',
+  group_incomplete: 'ກະລຸນາໃສ່ຊື່ກຸ່ມ ແລະ ຕົວເລືອກຢ່າງໜ້ອຍ 1 ຢ່າງ',
+  last_category: 'ຕ້ອງມີໝວດໝູ່ຢ່າງໜ້ອຍ 1 ໝວດ',
+  login_missing: 'ສ້າງບັນຊີອີເມວບໍ່ສຳເລັດ ກະລຸນາລອງໃໝ່',
+  menu_changed: 'ເມນູມີການປ່ຽນແປງ ກະລຸນາກວດລາຍການອີກຄັ້ງ',
+  name_price_required: 'ກະລຸນາໃສ່ຊື່ ແລະ ລາຄາ',
+  name_required: 'ກະລຸນາໃສ່ຊື່',
+  name_taken: 'ມີຊື່ນີ້ແລ້ວ',
+  not_enough_cash: 'ເງິນທີ່ຮັບມາຍັງບໍ່ພໍ',
+  not_found: 'ບໍ່ພົບລາຍການນີ້',
+  owner_email: 'ອີເມວເຈົ້າຂອງຮ້ານບໍ່ຖືກຕ້ອງ',
+  owner_name: 'ກະລຸນາໃສ່ຊື່ເຈົ້າຂອງຮ້ານ',
+  owner_only: 'ສະເພາະເຈົ້າຂອງຮ້ານເທົ່ານັ້ນ',
+  owner_phone: 'ເບີໂທບໍ່ຖືກຕ້ອງ',
+  price_changed: 'ລາຄາມີການປ່ຽນແປງ ກະລຸນາກວດຍອດອີກຄັ້ງ',
+  reason_required: 'ກະລຸນາໃສ່ເຫດຜົນ',
+  refund_too_much: 'ຄືນເກີນຈຳນວນທີ່ຈ່າຍບໍ່ໄດ້',
+  same_pin: 'PIN ໃໝ່ຕ້ອງບໍ່ຄືກັບ PIN ເກົ່າ',
+  session_required: 'ກະລຸນາເຂົ້າລະບົບໃໝ່',
+  shop_name: 'ກະລຸນາໃສ່ຊື່ຮ້ານ',
+  shop_not_found: 'ບໍ່ພົບຮ້ານນີ້',
+  slug_format: 'ໃຊ້ໄດ້ສະເພາະ a-z, 0-9 ແລະ - ຢ່າງໜ້ອຍ 3 ຕົວ',
+  slug_mismatch: 'ຊື່ລິ້ງບໍ່ກົງກັນ',
+  slug_taken: 'ລິ້ງນີ້ມີຮ້ານອື່ນໃຊ້ແລ້ວ',
+  sold_out: 'ມີເມນູທີ່ໝົດແລ້ວ ກະລຸນາກວດລາຍການອີກຄັ້ງ',
+  status_changed: 'ອໍເດີນີ້ຖືກປ່ຽນຈາກເຄື່ອງອື່ນແລ້ວ',
+  suspended: 'ເປີດບໍ່ໄດ້ HAKMAAN ໂຈະຮ້ານນີ້ໄວ້',
+  weak_pin: 'PIN ນີ້ເດົາງ່າຍ ກະລຸນາເລືອກໃໝ່',
+};
+export const OFFLINE = 'ບໍ່ມີອິນເຕີເນັດ ກະລຸນາລອງໃໝ່';
+export const messageOf = (e: unknown) => (e instanceof ApiError ? (TEXT[e.code] ?? 'ເກີດຂໍ້ຜິດພາດ ກະລຸນາລອງໃໝ່') : OFFLINE);
