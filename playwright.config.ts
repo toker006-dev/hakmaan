@@ -1,11 +1,12 @@
 import { defineConfig } from '@playwright/test';
 
-// Runs against the real database with the sample shops, on this computer or on the deployed site:
+// Runs against the real database with a shop that is made for the run and removed after it, on this computer or on the deployed site:
 //   npm run test:screens
 //   BASE_URL=https://hakmaan.<account>.workers.dev npm run test:screens
 export default defineConfig({
   testDir: 'tests/screens',
-  workers: 1, // the tests share the sample shops
+  globalSetup: './tests/screens/setup.ts',
+  workers: 1, // the tests share one shop
   timeout: 90_000,
   expect: { timeout: 15_000 },
   reporter: [['list']],

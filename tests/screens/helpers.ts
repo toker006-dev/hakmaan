@@ -1,47 +1,39 @@
-import { existsSync, readFileSync } from 'node:fs';
 import { expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
 
-/** Sign-ins of the sample shops, written by `npm run samples:reset`. Never print them. */
-const values = Object.fromEntries(
-  readFileSync('.env.demo', 'utf8')
-    .split(/\r?\n/)
-    .filter((l) => l.includes('='))
-    .map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1)]),
-);
-export const secret = (name: string) => values[name] as string;
-export type Shop = 'lungkham' | 'phudoi';
+/** Sign-ins of the test shop, made by setup.ts. Never print them. */
+export const secret = (name: string) => process.env[`TEST_${name}`]!;
+export const SLUG = 'test-lane';
 export const PHONE = { width: 390, height: 844 };
 export const TABLET = { width: 1180, height: 820 };
 
 const devices: Partial<Record<string, string>> = {};
 /** A POS on a device that is registered once per test run. */
-export async function openPos(browser: Browser, shop: Shop = 'lungkham', who: 'OWNER' | 'STAFF1' = 'OWNER', viewport = TABLET, device = 'one') {
+export async function openPos(browser: Browser, who: 'OWNER' | 'STAFF1' = 'OWNER', viewport = TABLET, device = 'one') {
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
-  const name = shop.toUpperCase();
   await page.goto('/pos');
-  const known = devices[shop + device];
+  const known = devices[device];
   if (known) {
     await page.evaluate((key) => localStorage.setItem('hakmaan-pos:device', key), known);
     await page.reload();
   } else {
-    await page.getByLabel('ອີເມວ').fill(secret(`${name}_EMAIL`));
-    await page.getByLabel('ລະຫັດຜ່ານ').fill(secret(`${name}_PASSWORD`));
+    await page.getByLabel('ອີເມວ').fill(secret('EMAIL'));
+    await page.getByLabel('ລະຫັດຜ່ານ').fill(secret('PASSWORD'));
     await page.getByRole('button', { name: 'ລົງທະບຽນເຄື່ອງນີ້' }).click();
     await expect(page.getByText('ໃຜກຳລັງໃຊ້ງານ?')).toBeVisible();
-    devices[shop + device] = (await page.evaluate(() => localStorage.getItem('hakmaan-pos:device')))!;
+    devices[device] = (await page.evaluate(() => localStorage.getItem('hakmaan-pos:device')))!;
   }
-  await signIn(page, shop, who);
+  await signIn(page, who);
   return { context, page };
 }
-export async function signIn(page: Page, shop: Shop, who: 'OWNER' | 'STAFF1' | 'STAFF2') {
+export async function signIn(page: Page, who: 'OWNER' | 'STAFF1' | 'STAFF2') {
   const people = page.locator('.person');
   await people.nth({ OWNER: 0, STAFF1: 1, STAFF2: 2 }[who]).click();
   await page.locator('.pinp').waitFor();
-  await page.keyboard.type(secret(`${shop.toUpperCase()}_${who}_PIN`), { delay: 30 });
+  await page.keyboard.type(secret(`${who}_PIN`), { delay: 30 });
   await expect(page.locator('.rail')).toBeVisible();
 }
-export const tab = (page: Page, name: string) => page.locator('.rail > button', { hasText: name }).click();
+export const tab = (page: Page, name: string) => page.locator('.rail > button', { hasText: new RegExp(`^${name}`) }).click();
 
 /** Opens the shop if it is closed. The float is asked once a day. */
 export async function ensureOpen(page: Page) {
@@ -58,10 +50,10 @@ export async function ensureOpen(page: Page) {
   await expect(page.locator('.warn.y')).toHaveCount(0);
 }
 
-export async function openShop(browser: Browser, shop: Shop = 'lungkham', viewport = PHONE): Promise<{ context: BrowserContext; page: Page }> {
+export async function openShop(browser: Browser, viewport = PHONE): Promise<{ context: BrowserContext; page: Page }> {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 2, hasTouch: true });
   const page = await context.newPage();
-  await page.goto(`/s/${shop}`);
+  await page.goto(`/s/${SLUG}`);
   await expect(page.locator('.menu-row').first()).toBeVisible();
   return { context, page };
 }
