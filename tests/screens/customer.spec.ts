@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { sql } from '../../scripts/lib.mjs';
+import { sql, value } from '../../scripts/lib.mjs';
 import { rpc } from '../../src/lib/api';
 import type { Shop } from '../../src/customer/types';
 import { ensureOpen, fillCart, goToBank, openPos, openShop, orderAndPay, randomKey, SLUG, tab } from './helpers';
@@ -11,6 +11,7 @@ test.beforeAll(async ({ browser }) => {
   pos = (await openPos(browser)).page;
   await ensureOpen(pos);
 });
+test.afterAll(() => pos.context().close()); // an open POS takes the slips of the next tests
 const menu = () => rpc<Shop>('shop_menu', { p_slug: SLUG });
 
 test('B1 menu page: cover, card, notice, best sellers first, highlight follows, category jumps', async ({ browser }, info) => {
@@ -219,9 +220,7 @@ test('B7 B8 order slip, every status, another order, picture, history after clos
   await pos.getByRole('button', { name: 'ຄືນທັງບິນ' }).click();
   await pos.getByRole('button', { name: 'ເຮັດຜິດ' }).click();
   await pos.getByRole('button', { name: 'ຢືນຢັນຄືນເງິນ' }).click();
-  await page.reload();
-  await page.locator('.hist', { hasText: first }).click();
-  await expect(page.getByText('ຍົກເລີກ ແລະ ຄືນເງິນແລ້ວ')).toBeVisible();
+  await expect(page.getByText('ຍົກເລີກ ແລະ ຄືນເງິນແລ້ວ')).toBeVisible(); // the open slip follows without a refresh
 });
 
 test('B9 guessing keys or bill numbers opens nothing', async ({ browser }) => {
@@ -264,4 +263,21 @@ test('A5 double press, refresh while paying and two tabs make one order', async 
   );
   expect(new Set(paid.map((p) => p.order.bill)).size).toBe(1);
   expect(key).toHaveLength(1);
+});
+
+test('the back button after paying does not lead back into the payment', async ({ browser }) => {
+  const { page } = await openShop(browser);
+  await orderAndPay(page);
+  await page.goBack();
+  await expect(page.locator('.hist')).toHaveCount(1);
+});
+
+test('a dish that is deleted while someone pays for it does not break the payment', async () => {
+  const id = value(`insert into app.menu_items (shop_id, category_id, name, price, position)
+    select shop_id, id, 'ຈະຖືກລຶບ', 9000, 99 from app.categories where shop_id = (select id from app.shops where slug = '${SLUG}') limit 1 returning id`)!;
+  const key = randomKey();
+  const p = await rpc<{ id: string }>('pay_start', { p_slug: SLUG, p_key: key, p_lines: [{ id, qty: 1, options: [], note: '' }], p_type: 'here' });
+  sql(`delete from app.menu_items where id = '${id}'`);
+  const paid = await rpc<{ status: string; order: { total: number; items: { name: string }[] } }>('pay_confirm', { p_key: key, p_payment: p.id, p_result: 'ok' });
+  expect(paid).toMatchObject({ status: 'paid', order: { total: 9000, items: [{ name: 'ຈະຖືກລຶບ' }] } });
 });

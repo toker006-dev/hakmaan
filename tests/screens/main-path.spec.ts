@@ -19,4 +19,5 @@ test('order, pay, appear on the POS, ready, and the phone changes by itself', as
   await phone.page.screenshot({ path: info.outputPath('phone-ready.png') });
   await tab(pos.page, 'ຂາຍ');
   await pos.page.screenshot({ path: info.outputPath('pos-sell.png') });
+  await pos.context.close();
 });

@@ -38,8 +38,10 @@ test.beforeAll(async ({ browser }) => {
   await swap(await sale('scan', [line('ໄຂ່ຕົ້ມ', 1)], 5000), 'ຜັກລວກ', 5000, 'cash');
   await swap(await sale('cash', [line('ຜັກລວກ', 1)], 10000), 'ໄຂ່ຕົ້ມ', -5000, 'cash');
 });
+test.afterAll(() => pos.context().close()); // an open POS takes the slips of the next tests
 
-test('F1 day, week and month show the cards, charts, shares, best dishes, changes and bills', async ({}, info) => {
+test('F1 day, week and month show the cards, charts, shares, best dishes, changes and bills', async () => {
+  const info = test.info();
   await tab(pos, 'ຍອດຂາຍ');
   for (const [id, label] of [
     ['day', 'ມື້'],

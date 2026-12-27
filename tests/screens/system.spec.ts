@@ -25,6 +25,7 @@ test.beforeAll(async ({ browser }) => {
   await ensureOpen(pos);
   keys = await posKeys(pos);
 });
+test.afterAll(() => pos.context().close()); // an open POS takes the slips of the next tests
 
 test('A1 the QR on the POS leads to the menu without signing in', async ({ browser }) => {
   await tab(pos, 'ຮ້ານ');
@@ -280,4 +281,17 @@ test('A2 the QR order arrives with sound and slip', async ({ browser }) => {
   expect(no).toMatch(/^\d{3}$/);
   await expect(pos.locator('#toast')).toContainText(`${no} ພິມໃບອັດຕະໂນມັດແລ້ວ`);
   expect(await pos.evaluate(() => (window as unknown as { beeps?: number }).beeps ?? 0)).toBeGreaterThan(0);
+});
+
+test('with two POS open both ring, and the slip comes out once', async ({ browser }) => {
+  const second = await openPos(browser, 'STAFF1', undefined, 'three');
+  const { page } = await openShop(browser);
+  const no = await orderAndPay(page);
+  const texts = [];
+  for (const p of [pos, second.page]) {
+    await expect(p.locator('#toast')).toContainText(`ອໍເດີມືຖື ${no}`);
+    texts.push(await p.locator('#toast').textContent());
+  }
+  expect(texts.filter((t) => t!.includes('ພິມໃບອັດຕະໂນມັດແລ້ວ'))).toHaveLength(1);
+  await second.context.close();
 });

@@ -23,6 +23,7 @@ test.beforeAll(async ({ browser }) => {
   await ensureOpen(pos);
   keys = await posKeys(pos);
 });
+test.afterAll(() => pos.context().close()); // an open POS takes the slips of the next tests
 /** Sells what is on the bill and returns the pickup number. */
 async function sell(pay: 'cash' | 'scan', cash?: string) {
   await pos.locator('.bill .choice', { hasText: 'ກັບບ້ານ' }).click();
@@ -171,7 +172,8 @@ test('C5 staff see no owner pages and the API refuses them', async ({ browser })
   await context.close();
 });
 
-test('D1 cash with change, simulated scan, options, quantity, note and two slips', async ({}, info) => {
+test('D1 cash with change, simulated scan, options, quantity, note and two slips', async () => {
+  const info = test.info();
   await tab(pos, 'ຂາຍ');
   await pos.locator('.menu-card', { hasText: 'ເຂົ້າໜ້າເປັດ' }).click();
   await dialog().locator('.choice', { hasText: 'ໃຫຍ່' }).click();

@@ -26,4 +26,4 @@ test('both sample shops can be reset, again and again, without touching real sho
     await t.sql(`update app.shops set is_sample = false where id = $1`, [id]);
     await expect(t.one(`select app.reset_sample($1)`, [JSON.stringify(data)])).rejects.toThrow('real shop');
   }
-});
+}, 120_000); // makes two months of sales four times

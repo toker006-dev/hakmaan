@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import jsQR from 'jsqr';
 import { PNG } from 'pngjs';
 import { rpc } from '../../src/lib/api';
-import { fillCart, openPos, PHONE, secret, SLUG, tab, TABLET } from './helpers';
+import { fillCart, PHONE, secret, SLUG, tab, TABLET } from './helpers';
 
 const NEW = `test-new-${Date.now().toString(36).slice(-6)}`;
 const SITE = 'https://hakmaan.tokerrrzdev006.workers.dev/s/';
