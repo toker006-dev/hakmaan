@@ -1,5 +1,4 @@
-import 'server-only';
-import { SUPABASE_KEY, SUPABASE_URL } from './config';
+import { SUPABASE_KEY, SUPABASE_URL } from '../src/lib/config';
 
 /** The secret key only exists on the server: `wrangler secret put SUPABASE_SECRET_KEY`. */
 export function secretHeaders() {

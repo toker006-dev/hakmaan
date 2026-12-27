@@ -1,9 +1,9 @@
-import { fail, putPicture, removePictures, rpcAs } from '@/lib/server';
+import { fail, putPicture, removePictures, rpcAs } from './supabase';
 
 const MAX = 500_000;
 
 /** A shop owner uploads one picture. The database checks who it is and decides the file name. */
-export async function POST(request: Request) {
+export async function uploadPicture(request: Request) {
   if (Number(request.headers.get('content-length') ?? 0) > MAX) return fail('bad_image');
   const body = await request.arrayBuffer();
   const [a, b, c] = new Uint8Array(body.slice(0, 3));

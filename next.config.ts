@@ -1,16 +1,15 @@
 import type { NextConfig } from 'next';
 
-const headers = [
-  { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" },
-  { key: 'X-Content-Type-Options', value: 'nosniff' },
-  { key: 'Referrer-Policy', value: 'no-referrer' },
-  { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
-];
-
-const nextConfig: NextConfig = {
-  devIndicators: false,
-  poweredByHeader: false,
-  headers: async () => [{ source: '/:path*', headers }],
-};
+// The build makes plain files in `out/`. worker/index.ts handles shop links and /api; `npm run dev` passes those on to `npm run dev:api`.
+const nextConfig: NextConfig =
+  process.env.NODE_ENV === 'production'
+    ? { output: 'export' }
+    : {
+        devIndicators: false,
+        rewrites: async () => [
+          { source: '/s/:slug', destination: '/s' },
+          { source: '/api/:path*', destination: 'http://localhost:8787/api/:path*' },
+        ],
+      };
 
 export default nextConfig;

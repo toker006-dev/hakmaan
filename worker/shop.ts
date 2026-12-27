@@ -1,10 +1,7 @@
-import { bearer, clearPictures, ensureLogin, fail, removeLogin, rpcAs } from '@/lib/server';
-
-type Context = { params: Promise<{ id: string }> };
+import { bearer, clearPictures, ensureLogin, fail, removeLogin, rpcAs } from './supabase';
 
 /** Changes the owner. A new e-mail gets a new login and an invite link. */
-export async function PUT(request: Request, { params }: Context) {
-  const { id } = await params;
+export async function changeOwner(request: Request, id: string) {
   const v = await request.json().catch(() => ({}));
   const owner = { p_owner: v.owner, p_phone: v.phone, p_email: v.email };
   const checked = await rpcAs('admin_check_shop', { p_name: null, p_slug: null, ...owner }, bearer(request));
@@ -19,8 +16,7 @@ export async function PUT(request: Request, { params }: Context) {
 }
 
 /** Deletes a shop for good: its pictures first, then everything in the database. */
-export async function DELETE(request: Request, { params }: Context) {
-  const { id } = await params;
+export async function deleteShop(request: Request, id: string) {
   const { slug } = await request.json().catch(() => ({ slug: '' }));
   const shops = await rpcAs<{ id: string; slug: string }[]>('admin_shops', {}, bearer(request));
   if (shops.error) return shops.error;

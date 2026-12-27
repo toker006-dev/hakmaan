@@ -6,17 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "typecheck": "tsc --noEmit",
-    "cf:build": "opennextjs-cloudflare build",
-    "cf:deploy": "opennextjs-cloudflare deploy",
+    "cf:build": "next build",
+    "cf:deploy": "wrangler deploy",
     "test": "vitest run",
     "lint": "oxlint",
     "samples:reset": "node scripts/reset-samples.mjs",
     "test:screens": "playwright test",
     "server:key": "node scripts/set-server-key.mjs",
-    "admin:login": "node scripts/admin-login.mjs"
+    "admin:login": "node scripts/admin-login.mjs",
+    "dev:api": "wrangler dev --port 8787",
+    "preview": "next build && wrangler dev --port 8787"
   },
   "dependencies": {
-    "@opennextjs/cloudflare": "^1.21.2",
     "@supabase/auth-js": "^2.121.0",
     "@supabase/realtime-js": "^2.121.0",
     "@supabase/supabase-js": "^2.121.0",
@@ -24,8 +25,7 @@
     "next": "^16.5.3",
     "qrcode-generator": "^2.0.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "server-only": "^0.0.1"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",
