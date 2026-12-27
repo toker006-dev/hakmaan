@@ -1,0 +1,446 @@
+{
+ "lungkham": {
+  "color": "#a3231a",
+  "announcement": "ມື້ນີ້ເປັດຢ່າງອອກເຕົາ 10:00 ຍິນດີຕ້ອນຮັບ",
+  "owner": {
+   "name": "ຄຳ",
+   "phone": "020 5550 0101"
+  },
+  "staff": [
+   "ນ້ອຍ",
+   "ແກ້ວ"
+  ],
+  "icons": [
+   "utensils",
+   "soup",
+   "egg-fried",
+   "cup-soda"
+  ],
+  "busy": {
+   "10": 2,
+   "11": 6,
+   "12": 9,
+   "13": 5,
+   "14": 2,
+   "15": 1,
+   "16": 2,
+   "17": 5,
+   "18": 8,
+   "19": 4
+  },
+  "name": "ເຂົ້າໜ້າເປັດ ລຸງຄຳ",
+  "hours": "10:00 – 20:00",
+  "categories": [
+   "ເຂົ້າ",
+   "ເສັ້ນ",
+   "ກັບເພີ່ມ",
+   "ເຄື່ອງດື່ມ"
+  ],
+  "items": [
+   {
+    "key": "d1",
+    "category": 0,
+    "name": "ເຂົ້າໜ້າເປັດ",
+    "price": 40000,
+    "description": "ເປັດຢ່າງໜັງກອບ ຫັ່ນເປັນຕ່ອນ ລາດນ້ຳຊອດຂອງຮ້ານ ກິນກັບຜັກ",
+    "best": true,
+    "soldOut": false,
+    "groups": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "key": "d2",
+    "category": 0,
+    "name": "ເຂົ້າຂາໝູ",
+    "price": 35000,
+    "description": "ຂາໝູຕົ້ມຈົນເປື່ອຍ ເສີບພ້ອມໄຂ່ຕົ້ມ ແລະ ຜັກ",
+    "best": true,
+    "soldOut": false,
+    "groups": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "key": "d3",
+    "category": 0,
+    "name": "ເຂົ້າໝູແດງ",
+    "price": 35000,
+    "description": "ໝູແດງຢ່າງ ລາດນ້ຳຊອດຫວານ",
+    "best": false,
+    "soldOut": false,
+    "groups": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "key": "d4",
+    "category": 0,
+    "name": "ເຂົ້າໝູກອບ",
+    "price": 40000,
+    "description": "ໝູສາມຊັ້ນທອດກອບ",
+    "best": false,
+    "soldOut": true,
+    "groups": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "key": "d5",
+    "category": 1,
+    "name": "ໝີ່ເປັດ",
+    "price": 40000,
+    "description": "ເສັ້ນໝີ່ໄຂ່ ໃນນ້ຳແກງເປັດ",
+    "best": true,
+    "soldOut": false,
+    "groups": [
+     0,
+     1,
+     3
+    ]
+   },
+   {
+    "key": "d6",
+    "category": 1,
+    "name": "ແກງເປັດ (ບໍ່ໃສ່ເສັ້ນ)",
+    "price": 45000,
+    "description": "ນ້ຳແກງເປັດຮ້ອນໆ ໃສ່ເປັດຕ່ອນໃຫຍ່",
+    "best": false,
+    "soldOut": false,
+    "groups": [
+     1,
+     3
+    ]
+   },
+   {
+    "key": "d7",
+    "category": 2,
+    "name": "ໄຂ່ຕົ້ມ",
+    "price": 5000,
+    "description": "ໄຂ່ຕົ້ມໃນນ້ຳຂາໝູ",
+    "best": false,
+    "soldOut": false,
+    "groups": []
+   },
+   {
+    "key": "d8",
+    "category": 2,
+    "name": "ຜັກລວກ",
+    "price": 10000,
+    "description": "ຜັກລວກ ລາດນ້ຳຊອດ",
+    "best": false,
+    "soldOut": false,
+    "groups": []
+   },
+   {
+    "key": "d9",
+    "category": 3,
+    "name": "ຊາເຢັນ",
+    "price": 15000,
+    "description": "ຊາໃສ່ນົມ ເຢັນໆ",
+    "best": false,
+    "soldOut": false,
+    "groups": [
+     4
+    ]
+   }
+  ],
+  "groups": [
+   {
+    "name": "ຂະໜາດ",
+    "required": true,
+    "def": 1,
+    "options": [
+     [
+      "ນ້ອຍ",
+      0
+     ],
+     [
+      "ກາງ",
+      5000
+     ],
+     [
+      "ໃຫຍ່",
+      15000
+     ]
+    ]
+   },
+   {
+    "name": "ຄວາມເຜັດ",
+    "required": true,
+    "def": 0,
+    "options": [
+     [
+      "ບໍ່ເຜັດ",
+      0
+     ],
+     [
+      "ເຜັດໜ້ອຍ",
+      0
+     ],
+     [
+      "ເຜັດ",
+      0
+     ]
+    ]
+   },
+   {
+    "name": "ເພີ່ມ",
+    "required": false,
+    "def": 0,
+    "options": [
+     [
+      "ໄຂ່ຕົ້ມ",
+      5000
+     ],
+     [
+      "ຊີ້ນ",
+      15000
+     ],
+     [
+      "ເຂົ້າ",
+      5000
+     ]
+    ]
+   },
+   {
+    "name": "ເພີ່ມ",
+    "required": false,
+    "def": 0,
+    "options": [
+     [
+      "ໄຂ່ຕົ້ມ",
+      5000
+     ],
+     [
+      "ຊີ້ນ",
+      15000
+     ]
+    ]
+   },
+   {
+    "name": "ຄວາມຫວານ",
+    "required": true,
+    "def": 2,
+    "options": [
+     [
+      "ບໍ່ຫວານ",
+      0
+     ],
+     [
+      "ຫວານໜ້ອຍ",
+      0
+     ],
+     [
+      "ປົກກະຕິ",
+      0
+     ]
+    ]
+   }
+  ]
+ },
+ "phudoi": {
+  "color": "#0d5c63",
+  "announcement": "ຄຣົວຊອງອົບໃໝ່ ຕັ້ງແຕ່ 7:00",
+  "owner": {
+   "name": "ດາວ",
+   "phone": "020 5550 0102"
+  },
+  "staff": [
+   "ຕຸ້ຍ"
+  ],
+  "icons": [
+   "coffee",
+   "leaf",
+   "croissant"
+  ],
+  "busy": {
+   "7": 6,
+   "8": 9,
+   "9": 6,
+   "10": 4,
+   "11": 3,
+   "12": 3,
+   "13": 5,
+   "14": 6,
+   "15": 4,
+   "16": 3,
+   "17": 1
+  },
+  "name": "ກາເຟ ພູດອຍ",
+  "hours": "07:00 – 18:00",
+  "categories": [
+   "ກາເຟ",
+   "ຊາ",
+   "ຂະໜົມ"
+  ],
+  "items": [
+   {
+    "key": "c1",
+    "category": 0,
+    "name": "ກາເຟລາວເຢັນ",
+    "price": 20000,
+    "description": "ກາເຟລາວຄົ້ວເຂັ້ມ ໃສ່ນົມຂຸ້ນ",
+    "best": true,
+    "soldOut": false,
+    "groups": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "key": "c2",
+    "category": 0,
+    "name": "ລາເຕ້",
+    "price": 25000,
+    "description": "ກາເຟກັບນົມສົດ",
+    "best": true,
+    "soldOut": false,
+    "groups": [
+     3,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "key": "c3",
+    "category": 0,
+    "name": "ອາເມຣິກາໂນ",
+    "price": 20000,
+    "description": "ກາເຟດຳ ລົດເຂັ້ມ",
+    "best": false,
+    "soldOut": false,
+    "groups": [
+     3,
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "key": "c4",
+    "category": 1,
+    "name": "ຊາຂຽວນົມ",
+    "price": 25000,
+    "description": "ຊາຂຽວກັບນົມສົດ",
+    "best": true,
+    "soldOut": false,
+    "groups": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "key": "c5",
+    "category": 1,
+    "name": "ຊານົມ",
+    "price": 22000,
+    "description": "ຊາດຳໃສ່ນົມ",
+    "best": false,
+    "soldOut": false,
+    "groups": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "key": "c6",
+    "category": 2,
+    "name": "ຄຣົວຊອງ",
+    "price": 18000,
+    "description": "ອົບໃໝ່ທຸກເຊົ້າ",
+    "best": false,
+    "soldOut": false,
+    "groups": []
+   },
+   {
+    "key": "c7",
+    "category": 2,
+    "name": "ເຄັກຊັອກໂກແລັດ",
+    "price": 28000,
+    "description": "ເຄັກຊັອກໂກແລັດເນື້ອນຸ້ມ",
+    "best": false,
+    "soldOut": true,
+    "groups": []
+   }
+  ],
+  "groups": [
+   {
+    "name": "ຂະໜາດ",
+    "required": true,
+    "def": 0,
+    "options": [
+     [
+      "ກາງ",
+      0
+     ],
+     [
+      "ໃຫຍ່",
+      6000
+     ]
+    ]
+   },
+   {
+    "name": "ຄວາມຫວານ",
+    "required": true,
+    "def": 2,
+    "options": [
+     [
+      "ບໍ່ຫວານ",
+      0
+     ],
+     [
+      "ຫວານໜ້ອຍ",
+      0
+     ],
+     [
+      "ປົກກະຕິ",
+      0
+     ]
+    ]
+   },
+   {
+    "name": "ເພີ່ມ",
+    "required": false,
+    "def": 0,
+    "options": [
+     [
+      "ກາເຟ 1 ຊັອດ",
+      8000
+     ],
+     [
+      "ໄຂ່ມຸກ",
+      5000
+     ]
+    ]
+   },
+   {
+    "name": "ຮ້ອນ / ເຢັນ",
+    "required": true,
+    "def": 1,
+    "options": [
+     [
+      "ຮ້ອນ",
+      0
+     ],
+     [
+      "ເຢັນ",
+      3000
+     ]
+    ]
+   }
+  ]
+ }
+}
