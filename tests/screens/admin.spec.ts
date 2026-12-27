@@ -2,6 +2,7 @@ import { createHmac } from 'node:crypto';
 import { expect, test, type Page } from '@playwright/test';
 import jsQR from 'jsqr';
 import { PNG } from 'pngjs';
+import { value } from '../../scripts/lib.mjs';
 import { rpc } from '../../src/lib/api';
 import { fillCart, PHONE, secret, SLUG, tab, TABLET } from './helpers';
 
@@ -139,6 +140,8 @@ test('G2-G7 a new shop from invite to first order, then PIN, device, suspend, ow
   await owner.getByRole('button', { name: '+ ເພີ່ມເມນູ' }).click();
   await owner.getByLabel('ຊື່ເມນູ').fill('ຕຳໝາກຮຸ່ງ');
   await owner.getByLabel('ລາຄາ (ກີບ)').fill('25000');
+  await owner.locator('dialog input[type=file]').setInputFiles({ name: 'p.png', mimeType: 'image/png', buffer: await owner.screenshot() });
+  await expect(owner.locator('dialog img')).toBeVisible();
   await owner.locator('dialog').getByRole('button', { name: 'ບັນທຶກ' }).click();
   await expect(guest.locator('.menu-row')).toContainText('25,000 ກີບ');
   await owner.locator('.warn.y button').click();
@@ -227,6 +230,9 @@ test('G2-G7 a new shop from invite to first order, then PIN, device, suspend, ow
   await expect(guest.getByText('ສັ່ງທີ່ເຄົາເຕີ', { exact: true })).toBeVisible({ timeout: 40_000 });
 
   // G6: delete
+  const id = value(`select id as v from app.shops where slug = '${NEW}'`);
+  const pictures = () => Number(value(`select count(*) as v from storage.objects where bucket_id = 'shop-images' and name like '${id}/%'`));
+  expect(pictures()).toBe(1);
   await admin.getByRole('button', { name: 'ລຶບຮ້ານ' }).click();
   const remove = admin.getByRole('button', { name: 'ລຶບຖາວອນ' });
   await expect(remove).toBeDisabled();
@@ -235,6 +241,12 @@ test('G2-G7 a new shop from invite to first order, then PIN, device, suspend, ow
   await admin.locator('#dn').fill(NEW);
   await remove.click();
   await expect(admin.locator('#toast')).toContainText('ລຶບຮ້ານແລ້ວ');
+  expect(pictures()).toBe(0);
+  expect(
+    value(
+      `select (select count(*) from app.orders where shop_id = '${id}') + (select count(*) from app.menu_items where shop_id = '${id}') + (select count(*) from app.staff where shop_id = '${id}') as v`,
+    ),
+  ).toBe('0');
   await guest.reload();
   await expect(guest.getByText('ບໍ່ພົບຮ້ານນີ້')).toBeVisible();
   for (const s of ['lungkham', 'phudoi', SLUG]) expect(await rpc('shop_menu', { p_slug: s })).toMatchObject({ slug: s });
