@@ -239,3 +239,35 @@ test('G2-G7 a new shop from invite to first order, then PIN, device, suspend, ow
   await expect(guest.getByText('ບໍ່ພົບຮ້ານນີ້')).toBeVisible();
   for (const s of ['lungkham', 'phudoi', SLUG]) expect(await rpc('shop_menu', { p_slug: s })).toMatchObject({ slug: s });
 });
+
+test('H2 H3 the Admin pages fit every screen, without errors in the console', async ({ browser }, info) => {
+  const admin = await (await browser.newContext({ viewport: TABLET })).newPage();
+  const problems: string[] = [];
+  admin.on('console', (m) => m.type() === 'error' && problems.push(`${m.text()} ${m.location().url}`));
+  admin.on('pageerror', (e) => problems.push(e.message));
+  await signIn(admin);
+  const fits = async (name: string) => {
+    for (const width of [360, 390, 1024, 1440]) {
+      await admin.setViewportSize({ width, height: 800 });
+      expect(await admin.evaluate(() => document.documentElement.scrollWidth), `${name} ${width}`).toBeLessThanOrEqual(width);
+      await admin.screenshot({ path: info.outputPath(`admin-${name}-${width}.png`) });
+    }
+  };
+  await fits('list');
+  await admin.getByRole('button', { name: 'ເພີ່ມຮ້ານ' }).click();
+  await expect(admin.locator('#sl')).toBeVisible();
+  await fits('add');
+  await admin.keyboard.press('Escape');
+  await openShopPage(admin, SLUG);
+  await expect(admin.getByRole('button', { name: 'ຮູບສຳລັບພິມ' })).toBeVisible();
+  await fits('shop');
+  await admin
+    .getByLabel('ກັບ')
+    .or(admin.getByRole('button', { name: 'ຮ້ານທັງໝົດ' }))
+    .first()
+    .click();
+  await admin.getByLabel('ຄົ້ນຫາຮ້ານ').fill('zzzz');
+  await expect(admin.locator('button.shoprow')).toHaveCount(0);
+  await fits('nothing-found');
+  expect(problems).toEqual([]);
+});

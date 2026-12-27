@@ -230,7 +230,7 @@ test('H2 H3 every page fits at 360, 390, tablet and desktop, without errors in t
     await p.context.close();
     for (const path of ['/pos', '/admin', '/invite', '/', '/s/no-such-shop']) {
       const page2 = await (await browser.newContext({ viewport })).newPage();
-      if (path !== '/s/no-such-shop') watch(page2, `${path} ${size}`);
+      watch(page2, `${path} ${size}`);
       let requests = 0;
       page2.on('request', () => requests++);
       await page2.goto(path);
@@ -294,4 +294,42 @@ test('with two POS open both ring, and the slip comes out once', async ({ browse
   }
   expect(texts.filter((t) => t!.includes('ພິມໃບອັດຕະໂນມັດແລ້ວ'))).toHaveLength(1);
   await second.context.close();
+});
+
+test('H3 every page says it is loading while the server is slow', async ({ browser }) => {
+  for (const path of [`/s/${SLUG}`, '/pos', '/invite#abc']) {
+    const context = await browser.newContext();
+    // a device key, so that the POS has something to ask the server
+    await context.addInitScript(() => localStorage.setItem('hakmaan-pos:device', 'x'));
+    await context.route(`${SUPABASE_URL}/**`, () => {}); // no answer
+    const page = await context.newPage();
+    await page.goto(path);
+    await expect(page.getByText('ກຳລັງໂຫຼດ').or(page.getByLabel('ກຳລັງໂຫຼດ')).first(), path).toBeVisible();
+    await context.close();
+  }
+});
+
+test('H3 a phone that gets the page but not the app is told so', async ({ browser }) => {
+  const context = await browser.newContext();
+  await context.route('**/*.js', (route) => route.abort());
+  const page = await context.newPage();
+  await page.goto(`/s/${SLUG}`);
+  await expect(page.getByRole('link', { name: 'ລອງໃໝ່' })).toBeVisible();
+  await context.unrouteAll();
+  await page.getByRole('link', { name: 'ລອງໃໝ່' }).click();
+  await expect(page.locator('.menu-row').first()).toBeVisible();
+});
+
+test('H5 both sample shops have their menu and months of sales', async ({ browser }) => {
+  for (const [slug, dish] of [
+    ['lungkham', 'ເຂົ້າໜ້າເປັດ'],
+    ['phudoi', 'ກາເຟ'],
+  ]) {
+    const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+    await page.goto(`/s/${slug}`);
+    await expect(page.locator('.menu-row', { hasText: dish }).first()).toBeVisible();
+    expect(await page.locator('.menu-row').count()).toBeGreaterThan(5);
+    expect(Number(value(`select count(distinct business_day) as v from app.orders where shop_id = ${shop(slug)}`))).toBeGreaterThan(50);
+    await page.context().close();
+  }
 });

@@ -131,9 +131,14 @@ test('C2 C4 new staff, easy PINs, lock after five wrong tries, change and close 
 test('C3 five quiet minutes lock the screen; the bill stays and orders and slips still come in', async ({ browser }) => {
   await tab(pos, 'ຂາຍ');
   await addToBill(pos, 'ໄຂ່ຕົ້ມ');
-  await pos.clock.install();
-  await pos.clock.fastForward('05:05');
+  // Only the clock moves. Playwright's own clock would leave timers running that the page has stopped.
+  await pos.evaluate(() => {
+    const real = Date.now;
+    Date.now = () => real() + 305_000;
+    setTimeout(() => (Date.now = real), 4000);
+  });
   await expect(pos.getByText('ໃຜກຳລັງໃຊ້ງານ?')).toBeVisible();
+  await expect(pos.locator('#toast')).toContainText('ລັອກໜ້າຈໍແລ້ວ');
   const { page } = await openShop(browser);
   const no = await orderAndPay(page);
   await expect(pos.locator('#toast')).toContainText(`ອໍເດີມືຖື ${no} ພິມໃບອັດຕະໂນມັດແລ້ວ`); // also on the locked screen
