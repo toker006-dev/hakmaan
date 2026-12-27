@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hakmaan",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "hakmaan" }],
+  // Public values. RLS protects the data. Secrets go in `wrangler secret`, never here.
+  "vars": {
+    "SUPABASE_URL": "https://olaewimmofwruxkknjmv.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_BsyJW8XhtYvKnGKjwJsBrA_18NRKKbT"
+  },
+  "observability": { "enabled": true }
+}

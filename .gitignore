@@ -1,0 +1,19 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+out/
+*.tsbuildinfo
+next-env.d.ts
+# secrets
+.env*
+!.env.example
+.dev.vars*
+# supabase local state
+supabase/.temp/
+supabase/.branches/
+# test output
+test-results/
+playwright-report/
+.DS_Store
+*.log
