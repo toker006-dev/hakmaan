@@ -9,13 +9,17 @@ import { PosProvider, usePos } from './context';
 import { Gate, Register } from './gate';
 import { OrderDialog, Orders } from './orders';
 import { PrintButton } from './print';
+import { Sales } from './sales';
 import { Sell } from './sell';
+import { Shop } from './shop';
 import { useOpenClose } from './till';
 import type { Order } from './types';
 
 const TABS: { id: string; label: string; icon: IconName; owner?: boolean; view: () => React.ReactNode }[] = [
   { id: 'sell', label: 'ຂາຍ', icon: 'basket', view: Sell },
   { id: 'orders', label: 'ອໍເດີ', icon: 'receipt', view: Orders },
+  { id: 'shop', label: 'ຮ້ານ', icon: 'store', view: Shop },
+  { id: 'sales', label: 'ຍອດຂາຍ', icon: 'chart', owner: true, view: Sales },
 ];
 
 function Warnings() {

@@ -1,17 +1,3 @@
-.qr {
-  background: #fff;
-  color: #172021;
-  padding: 14px;
-  border-radius: var(--radius-md);
-  width: min(240px, 100%);
-  margin: 10px auto;
-  text-align: center;
-}
-.qr svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
 #app {
   height: 100%;
 }
@@ -306,11 +292,6 @@
   object-fit: cover;
   border-radius: var(--radius-md);
   margin: 6px 0;
-}
-input[type="file"] {
-  max-width: 100%;
-  min-height: 44px;
-  padding-top: 8px;
 }
 #ier,
 #er {
@@ -800,7 +781,7 @@ input[type="file"] {
   color: var(--ink-muted);
   cursor: pointer;
 }
-.seg [aria-pressed="true"] {
+.seg [aria-pressed='true'] {
   background: var(--shop);
   color: var(--on-shop);
 }
@@ -813,7 +794,7 @@ input[type="file"] {
   padding: 2px 12px;
   font-size: 14px;
 }
-.seg.sm [aria-pressed="true"] {
+.seg.sm [aria-pressed='true'] {
   background: var(--surface);
   color: var(--ink);
 }
@@ -1405,4 +1386,43 @@ dialog > .printing {
 .sheets {
   margin-top: 10px;
   align-items: start;
+}
+.shot {
+  display: block;
+  width: 180px;
+  height: 135px;
+  margin-top: 10px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background: var(--sunken);
+}
+.cat-icon {
+  width: 24px;
+  flex: none;
+}
+.color {
+  width: 100%;
+  height: 48px;
+}
+.field.extra {
+  width: 110px;
+  flex: none;
+}
+.pick {
+  position: relative;
+  overflow: hidden;
+}
+.pick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 0;
+}
+.pick:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.pick.busy {
+  opacity: 0.6;
 }

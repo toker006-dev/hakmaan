@@ -68,3 +68,15 @@ export function randomPin(length) {
 }
 const LETTERS = 'abcdefghjkmnpqrstuvwxyz23456789';
 export const randomPassword = () => Array.from({ length: 14 }, () => LETTERS[randomInt(LETTERS.length)]).join('');
+
+export const ADMIN_EMAIL = 'admin@hakmaan.test';
+
+/** Makes or resets an admin. The authenticator app is set up again at the next sign-in. */
+export async function setAdmin(password, email = ADMIN_EMAIL) {
+  const admin = adminClient();
+  const id = await ensureUser(admin, email, { password });
+  sql(`insert into app.admins (user_id) values ('${id}') on conflict do nothing`);
+  const { data } = await admin.auth.admin.mfa.listFactors({ userId: id });
+  for (const f of data?.factors ?? []) await admin.auth.admin.mfa.deleteFactor({ userId: id, id: f.id });
+  sql(`delete from auth.sessions where user_id = '${id}'`); // signs out everywhere
+}
